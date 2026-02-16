@@ -1,4 +1,5 @@
-# The 3 Steps to Adding a New Tracker to quiCKIE [^1]
+# The 3 Steps to Adding a New Tracker to quiCKIE*
+
 1) Add the appropriate `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
 2) Add the **trackerDomain** and **settingsLabel** so that it will appear as an entry in the settings panel. *[Alphabetical]*
@@ -88,4 +89,4 @@ If you'd like to add your new code to this script so that it doesn't get deleted
 
  **Keep your code clean and follow the existing formatting**
 
-[^1]: The first 2 steps are consistent, but step #3 works for *most* trackers. *MyAnonaMouse* for example requires a special approach because it loads torrents dynamically only *after* the page itself is already loaded. This means that when the script first runs, there are no torrents on the page yet, so nothing appears to happen. If your tracker does this, step #3 can be much more involved and you will likely need to know more JavaScript than I have briefly explained in this guide. You may find the `else if` block of *MyAnonaMouse* to be helpful.
+* The first 2 steps are consistent, but step #3 works for *most* trackers. *MyAnonaMouse* for example requires a special approach because it loads torrents dynamically only *after* the page itself is already loaded. This means that when the script first runs, there are no torrents on the page yet, so nothing appears to happen. If your tracker does this, step #3 can be much more involved and you will likely need to know more JavaScript than I have briefly explained in this guide. You may find the `else if` block of *MyAnonaMouse* to be helpful.

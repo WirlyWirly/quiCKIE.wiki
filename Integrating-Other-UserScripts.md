@@ -21,7 +21,7 @@ To avoid race issues between UserScripts when the page is first loaded, quiCKIE 
 ```javascript
 let allThirdPartyElements = document.querySelectorAll('[data-quickie_torrenturl]')
 ```
-For every element that is matched, the value of the `data-quickie_torrenturl` attribute will be passed along in order to generate a working BunnyButton, which will then be placed alongside your `DL` element.
+For every element that is matched, the value of the `data-quickie_torrenturl` attribute will be used to generate a working BunnyButton, which will then be placed alongside your `DL` element.
 
 This process will then loop every 5 seconds thereafter, just in case any new third-party elements are added to the page after the initial load, as might be the case with asynchronous pages. This loop is the reason the `data-quickie_torrenturl` attribute is removed from your `DL` element, so that it will not be repeatedly matched and acted on.
 

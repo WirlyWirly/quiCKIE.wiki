@@ -17,7 +17,7 @@ That's it! With that one line, quiCKIE will find and generate a BunnyButton for 
 Keep in mind that after quiCKIE generates the BunnyButton, the special `data-quickie_torrenturl` attribute will be **removed** from your `DL` element, so don't depend on that attribute for other tasks.
 
 # How it works
-To avoid race issues between UserScripts when the page is first loaded, quiCKIE will wait a couple seconds to allow all UserScripts to finish their work. After that brief delay, quiCKIE will query the document for all elements containing the special `[data-quickie_torrenturl]` attribute...
+To avoid race issues between UserScripts when the page is first loaded, quiCKIE will wait a couple seconds to allow all UserScripts to finish their work. After that brief delay, quiCKIE will query the document for all elements containing the special `data-quickie_torrenturl` attribute...
 ```javascript
 let allThirdPartyElements = document.querySelectorAll('[data-quickie_torrenturl]')
 ```

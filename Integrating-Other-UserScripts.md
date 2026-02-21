@@ -25,7 +25,7 @@ This process will then loop every 5 seconds thereafter, just in case any new thi
 
 This simple approach makes it easy to integrate third-party UserScripts, while at the same time being non-destructive for everyone involved.
 
-For further details on this process, search for and jump to the `@thirdPartyIntegrations` section of the quiCKIE codebase to see the function responsible.
+For further details on this process, search for and jump to the `@thirdPartyIntegrations` section of the quiCKIE codebase.
 
 # Optional Dataset Attributes
 To integrate your UserScript with quiCKIE, only the `data-quickie_torrenturl` attribute is required. However, there are some optional attributes you may include in your `DL` element that quiCKIE will check for and act on.

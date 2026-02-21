@@ -1,0 +1,44 @@
+# Integrating Third-Party UserScripts
+
+If you are the author of a UserScript that adds additional `DL` (Download) links to a page that is also serviced by quiCKIE, you can easily integrate your UserScript so that your `DL` elements receive their very own and fully functioning BunnyButton🐰
+
+This will allow folks who are using both your UserScript and quiCKIE to send your download links directly to qui, with all the options a BunnyButton provides.
+
+Integration can be done in as little as a single line by adding the special dataset attribute `data-quickie_torrenturl` to your existing `DL` elements, with the value of the attribute being a valid **torrentURL** or **magnetLink**
+
+```javascript
+let torrentURL = 'https://passthepopcorn.me/torrents.php?action=download&id=12345&authkey=abc123&torrent_pass=abc123'
+
+yourElement.addAttribute('data-quickie_torrenturl', torrentURL)
+```
+
+That's it! With that one line, quiCKIE will find and generate a BunnyButton for each of your `DL` elements! 
+
+# How it works
+To avoid race issues between UserScripts when the page is first loaded, quiCKIE will wait a couple seconds to allow all UserScripts to finish their work. After that brief delay, quiCKIE will query the document for all elements containing the special `[data-quickie_torrenturl]` attribute...
+```javascript
+let allThirdPartyElements = document.querySelectorAll('[data-quickie_torrenturl]')
+```
+For every element that is matched, the value of the `data-quickie_torrenturl` attribute will be passed along in order to generate a working BunnyButton, which will then be placed alongside your `DL` element.
+
+This process will then loop every 5 seconds thereafter, just in case any new third-party elements are added to the page after the initial load, as might be the case with asynchronous pages.
+
+This simple approach makes it simple to integrate, while at the same time being non-destructive for both the page and your own UserScript.
+
+For further details on this process, search for and jump to the `@thirdPartyIntegrations` section of the quiCKIE codebase to see the function responsible.
+
+# Optional Dataset Attributes
+To integrate your UserScript with quiCKIE, only the `data-quickie_torrenturl` attribute is required. However, there are some optional attributes you may include in your `DL` element that quiCKIE will check for and act on.
+
+### `data-quickie_separator` 
+**Acceptable Value**: *Any String*
+
+
+This attribute will specify what the separator between your `DL` element and the generated BunnyButton will be. Common separators include `|`, ` `, `  |  `, etc. If this attribute is not specified, quiCKIE will use the same separator as all the other BunnyButtons that have already been created. This is useful if your `DL` elements are presented differently than the rest and would look weird if they used the default separator.
+
+---
+
+### `data-quickie_forcetorrentfile`
+**Acceptable Value**: `true`
+
+Normally, quiCKIE will check every torrentURL against a regex to determine if it has authentication or is a magnet link. If the regex determines that it **does** have authentication or is a magnet link, the torrentURL will be sent directly to qui. If it is determined that the torrentURL does **not** pass this check, quiCKIE will download the `.torrent` file through the browser and **then** forward the file itself to qui. Setting this optional attribute to `true` allows you to override that behavior so that the `.torrent` file is **always** downloaded through the browser and then forwarded to qui, regardless of whether or not the torrentURL has authentication. This is useful if for whatever reason the authentication in your torrentURL does not work, as I've seen that be the case on a couple trackers.

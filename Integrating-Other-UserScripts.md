@@ -14,7 +14,7 @@ yourElement.addAttribute('data-quickie_torrenturl', torrentURL)
 
 That's it! With that one line, quiCKIE will find and generate a BunnyButton for each of your `DL` elements! 
 
-Keep in mind that after quiCKIE generates the BunnyButton, the special `data-quickie_torrenturl` attribute will be **removed** from your `DL` element, so don't depend on that attribute for other tasks.
+Keep in mind that after quiCKIE generates the BunnyButton, the special `data-quickie_torrenturl` attribute will be **removed** from your `DL` element, so don't expect that attribute to be around for other tasks.
 
 # How it works
 To avoid race issues between UserScripts when the page is first loaded, quiCKIE will wait a couple seconds to allow all UserScripts to finish their work. After that brief delay, quiCKIE will query the document for all elements containing the special `data-quickie_torrenturl` attribute...

@@ -23,7 +23,7 @@ For every element that is matched, the value of the `data-quickie_torrenturl` at
 
 This process will then loop every 5 seconds thereafter, just in case any new third-party elements are added to the page after the initial load, as might be the case with asynchronous pages.
 
-This simple approach makes it simple to integrate, while at the same time being non-destructive for both the page and your own UserScript.
+This simple approach makes it easy to integrate third-party UserScripts, while at the same time being non-destructive for everyone involved.
 
 For further details on this process, search for and jump to the `@thirdPartyIntegrations` section of the quiCKIE codebase to see the function responsible.
 

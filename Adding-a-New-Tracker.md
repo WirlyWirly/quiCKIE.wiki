@@ -89,7 +89,15 @@ Now that we know how they all look, we need to identify a common pattern between
  Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-If your CSS selector is correct, you should now see BunnyButtons be generated for each download button! Make sure it is **only** matching the download buttons, not some other random elements. Once that's done, the last thing to do is to make the bunnyButtons look good by adding the appropriate separator between the site's download button and the new BunnyButton, that's the line that looks like this...
+Edit the CSS selector so that it's appropriate for the download buttons of the tracker you're adding. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. Make sure it is **only** matching the download buttons, not some other random elements on the page. 
+
+When it generates the BunnyButton for each download button, this line of the block is telling it to use the value of the `href` attribute. If for some reason your download buttons have the torrentURL as a different attribute, you can specify that attribute name by changing `href`...
+
+```javascript
+            let bunnyButton = createBunnyButton(downloadElement.href)
+```
+
+If that's working, the last thing to do is to make the bunnyButtons look good by adding the appropriate separator between the site's download button and the new BunnyButton, that's the line that looks like this...
 
 ```javascript
         downloadElement.insertAdjacentText('afterend', '|')

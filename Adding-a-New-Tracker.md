@@ -85,8 +85,11 @@ const settingsPanelEntries = {
 
 After adding a new tracker, do a few test downloads on each `@match` url to make sure your settings are saving/loading and the bunnyButtons are working properly. 
 
-If you'd like to add your new code to this script so that it doesn't get deleted when the script auto-updates, post it either here (preferred) or in the forums (assuming I'm a member of the forums you're posting in).
+If you'd like to add your new code to this script so that it doesn't get deleted when the script auto-updates, make a pull-request, open an issue with the code, or post it in the forums (assuming I'm a member of the community you're posting in).
 
  **Keep your code clean and follow the existing formatting**
 
+The code in this script was not written for *me* to understand how it works, it was written so the *next* person could. Lets keep it that way 👍
+
+---
 \* The first 2 steps are consistent, but step #3 works for *most* trackers. *MyAnonaMouse* for example requires a special approach because it loads torrents dynamically only *after* the page itself is already loaded. This means that when the script first runs, there are no torrents on the page yet, so nothing appears to happen. If your tracker does this, step #3 can be much more involved and you will likely need to know more JavaScript than I have briefly explained in this guide. You may find the `else if` block of *MyAnonaMouse* to be helpful.

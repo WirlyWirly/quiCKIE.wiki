@@ -112,7 +112,7 @@ Some sites use a `|` separator, some use a blank space `  `, and some use a comb
 
 In this case, we're increasing the font to `140%` so that the BunnyButton is the same size as the other buttons on the page and we're replacing the default `<space>🐰<space>` text with `🐰`, which just removes those spaces because the other buttons don't have them so it makes for a weird gap.
 
----
+# Contributing Your Code
 
 After adding a new tracker, do a few test downloads on each `@match` url to make sure your settings are saving/loading and the BunnyButtons are working properly. 
 
@@ -120,5 +120,8 @@ If your new tracker is working, you can submit your code to be added to quiCKIE,
 
  ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
+Clean code comes from writing it so that the **next** person can read and understand what you're doing. Using short and obscure names in your code makes it harder for others to contribute\maintain, which will affect the longevity/stability of a program, especially UserScripts that can break with site updates.
+
 ---
+
 \* The first 2 steps are consistent, but step #3 works for *most* trackers. *MyAnonaMouse* for example requires a special approach because it loads torrents dynamically only *after* the page itself is already loaded. This means that when the script first runs, there are no torrents on the page yet, so nothing appears to happen. If your tracker does this, step #3 can be much more involved and you will likely need to know more JavaScript than I have briefly explained in this guide. You may find the `else if` block of *MyAnonaMouse* to be helpful.

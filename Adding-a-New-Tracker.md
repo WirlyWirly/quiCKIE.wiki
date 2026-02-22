@@ -18,12 +18,12 @@ If you know how to copy-paste, you're qualified to add a tracker 👍
 # Example: Adding Redacted
 Here is a working example of how one would add **Redacted** to quiCKIE
 
-### 1) Near the top of the script, add all the appropriate `@match` lines for the new site *[Alphabetical]*
-The script will only run when you are on a page that matches these URL's.
+### 1) Add the relevant `@match` lines
+Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches these URL's.
 
-* Tampermonkey and Greasemonkey do not support as many \* wildcards as Violenmonkey. To maintain cross-compatibility, only use the wildcards at the tail-end of the URL
+ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, only use the wildcards at the tail-end of the URL.
 
-* Do NOT just blanket the entire website with a catch-all match such as `https://redacted.sh*`. Take the time to find the URLs for which the script should actually run on.
+⚠️ Do NOT just blanket the entire website with a catch-all match such as `https://redacted.sh*`. Take the time to find the URLs for which the script is actually relevant.
 
 ```javascript
 // @match 		https://redacted.sh/artist.php?id=*
@@ -31,9 +31,10 @@ The script will only run when you are on a page that matches these URL's.
 // @match 		https://redacted.sh/torrents.php*
 ```
 
-### 2) Using the site domain, add the tracker and a label as an entry in the settings panel *[Alphabetical]*
+### 2) Add the Tracker to the Settings Panel
+Using the unique part of the site domain, add the tracker and a TitleCase label as an entry in the settings panel *[Alphabetical]*
 
-Search for the `@trackerSettingsPanelEntries` line for examples and placement.
+Here is the `@trackerSettingsPanelEntries` section of the script with the examples, adding a tracker in this section will include\generate all the settings for that unique domain.
 
 ```javascript
 const settingsPanelEntries = {
@@ -48,21 +49,10 @@ const settingsPanelEntries = {
 }
 ```
 
-### 3) Using the same domain from step #2, insert and fill-in a new `else if` block at the `@trackerIfBlocks` position [Alphabetical]
+### 3) Add Tracker Specific Handling
+We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using `if` blocks in the `@trackerIfBlocks` section of the code. Refer to the `AnimeBytes` block for commenting that explains what each line of the block is doing.
 
-* Inspect the site's html to determine a unique [*CSS selector*](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll) for retrieving all the download elements on the page. 
-  
-  In this Redacted example, upon inspecting the site's HTML, I see that all the download elements look like this...
-  `<a href="torrents.php?action=download&id=3270358&authkey=abc123&torrent_pass=abc123" class="tooltip button_dl tooltipstered">DL</a>`
-  
-  The *CSS selector* I then chose to use in in the `.querySelectorAll()` function below can be read as...
->All `a` elements that have an `href` attribute whose value starts with `torrents.php?action=download&id=`
-
-* The `createBunnyButton()` function ***requires*** at-least a torrentURL, but the other 2 arguments are optional and can help in making the bunnyButton look good...
-`createBunnyElement(torrentURL, fontSize, buttonText)`
-
-* The `.insertAdjacentText()` function is used to add a separator between the bunnyButton and the site's download button, which is purely for aesthetics.
-  Some sites use a `|` separator, some use a blank space `  `, and some use a combination of both! It doesn't have to be perfect, but play around with this to make it look good.
+Using the same unique domain from step #2, we will add a new `else if` block to the existing chain *[Alphabetical]*. You may notice a lot of these blocks look very similar if not identical to one another. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
 ```javascript
 } else if ( trackerDomain == 'redacted' ) {
@@ -83,13 +73,44 @@ const settingsPanelEntries = {
 }
 ```
 
-After adding a new tracker, do a few test downloads on each `@match` url to make sure your settings are saving/loading and the bunnyButtons are working properly. 
+The main thing to edit in this block is the line that finds all the download buttons at once using a [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors)...
+```javascript
+    let allDownloadElements = document.querySelectorAll('a[href^="torrents.php?action=download&id="]')
+```
 
-If you'd like to add your new code to this script so that it doesn't get deleted when the script auto-updates, make a pull-request, open an issue with the code, or post it in the forums (assuming I'm a member of the community you're posting in).
+To determine this CSS selector, first inspect the site's HTML to get an idea of how each download button is structured. In this Redacted example, upon inspecting the site's HTML, we see that all the download buttons look like this...
 
- **Keep your code clean and follow the existing formatting**
+  ```html
+<a href="torrents.php?action=download&id=123&authkey=abc123&torrent_pass=abc123" class="tooltip button_dl tooltipstered">DL</a>
+```
+  
+Now that we know how they all look, we need to identify a common pattern between all these download buttons. In this case, the common pattern is that they are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
 
-The code in this script was not written for *me* to understand how it works, it was written so the *next* person could. Lets keep it that way 👍
+ Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
+>All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
+
+If your CSS selector is correct, you should now see BunnyButtons be generated for each download button! Make sure it is **only** matching the download buttons, not some other random elements. Once that's done, the last thing to do is to make the bunnyButtons look good by adding the appropriate separator between the site's download button and the new BunnyButton, that's the line that looks like this...
+
+```javascript
+        downloadElement.insertAdjacentText('afterend', '|')
+```
+Some sites use a `|` separator, some use a blank space `  `, and some use a combination of both! It doesn't have to be perfect, but play around with this to make it look good.
+
+ℹ️ The `createBunnyButton()` function **requires** at-least a torrentURL, but it can also take 2 other optional arguments that may help in making the BunnyButton look good. Those 2 options are a **font-size** and a specific **text**, such as the `HD-Bits` block uses...
+
+```javascript
+        let bunnyButton = createBunnyButton(downloadElement.href, '140%', '🐰')
+```
+
+In this case, we're increasing the font to `140%` so that the BunnyButton is the same size as the other buttons on the page and we're replacing the default `<space>🐰<space>` text with `🐰`, which just removes those spaces because the other buttons don't have them so it makes for a weird gap.
+
+---
+
+After adding a new tracker, do a few test downloads on each `@match` url to make sure your settings are saving/loading and the BunnyButtons are working properly. 
+
+If your new tracker is working, you can submit your code to be added to quiCKIE, that way it doesn't get deleted whenever the script updates. Make a pull-request, open an issue with your new code, or post it in the forums (assuming I'm a member of the community you're posting in).
+
+ ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
 ---
 \* The first 2 steps are consistent, but step #3 works for *most* trackers. *MyAnonaMouse* for example requires a special approach because it loads torrents dynamically only *after* the page itself is already loaded. This means that when the script first runs, there are no torrents on the page yet, so nothing appears to happen. If your tracker does this, step #3 can be much more involved and you will likely need to know more JavaScript than I have briefly explained in this guide. You may find the `else if` block of *MyAnonaMouse* to be helpful.

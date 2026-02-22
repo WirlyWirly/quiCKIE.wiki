@@ -120,7 +120,7 @@ If your new tracker is working, you can submit your code to be added to quiCKIE,
 
  ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-Clean code comes from writing it so that the **next** person can read and understand what you're doing. Using short and obscure names in your code makes it harder for others to contribute\maintain, which will affect the longevity/stability of a program, especially UserScripts that can break with site updates.
+Clean code comes from writing it so that the **next** person can read and understand what you're doing. Using short and obscure names in your code makes it harder for others to contribute\maintain, which will affect the longevity\stability of a program, especially UserScripts that can break with site updates.
 
 ---
 

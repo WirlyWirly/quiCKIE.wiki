@@ -1,3 +1,10 @@
+# Why a Guide?
+While I don't belong to *every* tracker out there, I would like to extend this UserScript to as many of them as possible.
+
+In that effort, I have written the script itself and this guide in such a way as to allow anyone to have a shot at contributing new trackers, even those who know nothing about programming.
+
+If you know how to copy-paste, you're qualified to add a tracker 👍
+
 # The 3 Steps to Adding a New Tracker to quiCKIE*
 
 1) Add the appropriate `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
@@ -7,13 +14,6 @@
 
 3) Insert another `if` block to handle the torrent page(s) of the new site. [Alphabetical]
     * *Search for the `@trackerSpecificHandling` section for examples and placement*
-
-# Why a Guide?
-While I don't belong to *every* tracker out there, I would like to extend this UserScript to as many of them as possible.
-
-In that effort, I have written the script itself and this guide in such a way as to allow anyone to have a shot at contributing new trackers, even those who know nothing about programming.
-
-If you know how to copy-paste, you're qualified to add a tracker 👍
  
 # Example: Adding Redacted
 Here is a working example of how one would add **Redacted** to quiCKIE

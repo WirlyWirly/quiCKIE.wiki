@@ -3,10 +3,10 @@
 1) Add the appropriate `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
 2) Add the **trackerDomain** and **settingsLabel** so that it will appear as an entry in the settings panel. *[Alphabetical]*
-    * *Search for the `@trackerSettingsPanelEntries` line for examples and placement*
+    * *Search for the `@quickieSettingsPanelEntries` section for examples and placement*
 
 3) Insert another `if` block to handle the torrent page(s) of the new site. [Alphabetical]
-    * *Search for the `@trackerIfBlocks` for examples and placement*
+    * *Search for the `@trackerSpecificHandling` section for examples and placement*
 
 # Why a Guide?
 While I don't belong to *every* tracker out there, I would like to extend this UserScript to as many of them as possible.
@@ -34,7 +34,7 @@ Near the top of the script, add all the relevant `@match` lines for the new site
 ### 2) Add the Tracker to the Settings Panel
 Using the unique part of the site domain, add the tracker and a TitleCase label as an entry in the settings panel *[Alphabetical]*
 
-Here is the `@trackerSettingsPanelEntries` section of the script with the examples, adding a tracker in this section will include\generate all the settings for that unique domain.
+Here is the `@quickieSettingsPanelEntries` section of the script with the examples, adding a tracker in this section will include\generate all the settings for that unique domain.
 
 ```javascript
 const settingsPanelEntries = {
@@ -50,9 +50,9 @@ const settingsPanelEntries = {
 ```
 
 ### 3) Add Tracker Specific Handling
-We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using `if` blocks in the `@trackerIfBlocks` section of the code. Refer to the `AnimeBytes` block for commenting that explains what each line of the block is doing.
+We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using `if` blocks in the `@trackerSpecificHandling` section of the code. Refer to the `AnimeBytes` block for commenting that explains what each line of the block is doing.
 
-Using the same unique tracker domain from step #2, we will add a new `else if` block to the existing chain *[Alphabetical]*. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
+Using the same unique tracker domain from step 2, we will add a new `else if` block to the existing chain *[Alphabetical]*. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
 ```javascript
 } else if ( trackerDomain == 'redacted' ) {

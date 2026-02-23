@@ -85,12 +85,12 @@ To determine this CSS selector, first inspect the site's HTML to get an idea of 
 <a href="torrents.php?action=download&id=123&authkey=abc123&torrent_pass=abc123" class="tooltip button_dl tooltipstered">DL</a>
 ```
   
-Now that we know how they all look, we need to identify a common pattern between all these download buttons. In this case, the common pattern is that they are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
+Now that we know how they all look, we need to identify a common pattern between all the download buttons that is *only* applicable to the download buttons. In this case, the common pattern I see is that fits only the download buttons is that they are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
 
- Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
+Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Edit the CSS selector so that it's appropriate for the download buttons of the tracker you're adding. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. Make sure it is **only** matching the download buttons, not some other random elements on the page. 
+Edit the CSS selector so that it's appropriate for the download buttons of the tracker you're adding. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. Again, make sure it is **only** matching the download buttons, not some other random elements on the page.
 
 When it generates the BunnyButton for each download button, this line of the block is telling it to use the value of the `href` attribute. If for some reason your download buttons have the torrentURL as a different attribute, you can specify that attribute name by changing `href`...
 
@@ -121,7 +121,7 @@ If your new tracker is working, you can submit your code to be added to quiCKIE,
 
  ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-Clean code comes from writing it so that the **next** person can read and understand what you're doing. Using short and obscure names in your code makes it harder for others to contribute\maintain, which will affect the longevity\stability of a program, especially UserScripts that can break with site updates. As you have seen though, quiCKIE uses the absolute minimum in terms of site-specific code, so each tracker should be quite stable for the long-term👍
+Clean code comes from writing it so that the not you but the **next** person can read and understand what you're doing. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program, especially UserScripts that can break with site updates. As you have seen though, quiCKIE uses the absolute minimum in terms of site-specific code (Just this simple `else if` block), so each tracker we add should be quite stable for the long-term👍
 
 ---
 

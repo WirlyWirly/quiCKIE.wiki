@@ -12,7 +12,7 @@ If you know how to copy-paste, you're qualified to add a tracker 👍
 2) Add the **trackerDomain** and **settingsLabel** so that it will appear as an entry in the settings panel. *[Alphabetical]*
     * *Search for the `@quickieSettingsPanelEntries` section for examples and placement*
 
-3) Insert another `if` block to handle the torrent page(s) of the new site. [Alphabetical]
+3) Insert another `if` block to handle the torrent page(s) of the new site. *[Alphabetical]*
     * *Search for the `@trackerSpecificHandling` section for examples and placement*
  
 # Example: Adding Redacted

@@ -52,7 +52,7 @@ const settingsPanelEntries = {
 ### 3) Add Tracker Specific Handling
 We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using `if` blocks in the `@trackerIfBlocks` section of the code. Refer to the `AnimeBytes` block for commenting that explains what each line of the block is doing.
 
-Using the same unique domain from step #2, we will add a new `else if` block to the existing chain *[Alphabetical]*. You may notice a lot of these blocks look very similar if not identical to one another. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
+Using the same unique tracker domain from step #2, we will add a new `else if` block to the existing chain *[Alphabetical]*. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
 ```javascript
 } else if ( trackerDomain == 'redacted' ) {
@@ -72,8 +72,9 @@ Using the same unique domain from step #2, we will add a new `else if` block to 
 
 }
 ```
-
-The main thing to edit in this block is the line that finds all the download buttons at once using a [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors)...
+If you know some basic JavaScript, this block is pretty self-explanatory and you can probably figure it out from here. If not, read on for a detailed break-down of what's going on in this block of code...
+ 
+First of all, you may notice a lot of these `else if` blocks look very similar if not identical to one another, this is because a lot of sites are using the same underlying framework (Gazelle, UNIT3D, etc). The main thing to edit in this block is the line that finds all the download buttons at once using a [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors)...
 ```javascript
     let allDownloadElements = document.querySelectorAll('a[href^="torrents.php?action=download&id="]')
 ```

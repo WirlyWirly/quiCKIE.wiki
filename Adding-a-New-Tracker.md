@@ -48,7 +48,7 @@ const settingsPanelEntries = {
 ```
 
 ### 3) Add Tracker Specific Handling
-We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using `if` blocks in the `@trackerSpecificHandling` section of the code. Refer to the `AnimeBytes` block for commenting that explains what each line of the block is doing.
+We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using an `else if` chain in the `@trackerSpecificHandling` section of the code.
 
 Using the same unique tracker domain from step 2, we will add a new `else if` block to the existing chain *[Alphabetical]*. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
@@ -70,7 +70,7 @@ Using the same unique tracker domain from step 2, we will add a new `else if` bl
 <summary>Special UNIT3D Tracker function</summary>
 
 ***
-If the tracker you are adding is running on UNIT3D, first try using the special `unit3dTrackerHandler()` function, as you can see in `Oldtoons`.
+If the tracker you are adding is running on UNIT3D, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
 This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it on UNIT3D trackers is because it has some more advanced functionality that tries to make BunnyButtons more reliable on the search page...
 
@@ -160,13 +160,13 @@ if ( trackerDomain == 'animebytes' ) {
 ```
 
 # Contributing Your Code
-If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you can submit a **pull request** so your code can be merged into quiCKIE, that way it doesn't get deleted whenever the script updates. 
+If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you can submit a **pull request** so your code can be merged into quiCKIE, that way we all benefit and it doesn't get deleted whenever the script updates. 
 
-**I am not accepting forums based submissions**, except for reputable and well-known trackers at my discretion. quiCKIE can handle just about any tracker and there are a TON of niche trackers out there, so I don't want to keep copy-pasting code where it needs to go.
+⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
- ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
+**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it... quiCKIE can handle just about any tracker and there are a **ton** of niche trackers out there, so I don't want to keep copy-pasting code into the script whenever someone wants to add a tracker nobody has ever heard of.
 
-Clean code comes from writing it so that **next** person can read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad for UserScripts, as they can break with site updates. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector in the `else if` block), so each tracker we add should be quite stable for the long-term 👍
+ℹ️ Clean code comes from writing it so that the **next** person can read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad for UserScripts, as they can break with site updates. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍
 
 ---
 

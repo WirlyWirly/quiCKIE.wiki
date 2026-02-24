@@ -50,7 +50,7 @@ const settingsPanelEntries = {
 ### 3) Add Tracker Specific Handling
 We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using an `else if` chain in the `@trackerSpecificHandling` section of the code.
 
-Using the same unique tracker domain from step 2, we will add a new `else if` block to the existing chain *[Alphabetical]*. This simplicity allows for easy contributions and maintenance, so we don't want to over-complicate this...
+Using the same unique tracker domain from *step 2*, we will add a new `else if` block to the existing chain *[Alphabetical]*. The simplicity of this allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
 ```javascript
 } else if ( trackerDomain == 'passthepopcorn' ) {

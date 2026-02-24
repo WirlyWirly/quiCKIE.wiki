@@ -3,7 +3,7 @@ While I don't belong to *every* tracker out there, I would like to extend this U
 
 In that effort, I have written the script itself and this guide in such a way as to allow anyone to have a shot at contributing new trackers, even those who know nothing about programming.
 
-If you know how to copy-paste, you're qualified to add a tracker 👍
+If you know how to copy-paste, you're qualified to add or maintain a tracker 👍
 
 # The 3 Steps to Adding a New Tracker to quiCKIE*
 
@@ -85,7 +85,7 @@ To determine this CSS selector, first inspect the site's HTML to get an idea of 
 <a href="torrents.php?action=download&id=123&authkey=abc123&torrent_pass=abc123" class="tooltip button_dl tooltipstered">DL</a>
 ```
   
-Now that we know how they all look, we need to identify a common pattern between all the download buttons that is *only* applicable to the download buttons. In this case, the common pattern I see is that fits only the download buttons is that they are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
+Now that we know how they all look, we need to identify a common pattern between all the download buttons that is *only* applicable to the download buttons. In this case, the common pattern I see that is unique to the download buttons is that they are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
 
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
@@ -121,7 +121,7 @@ If your new tracker is working, you can submit your code to be added to quiCKIE,
 
  ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-Clean code comes from writing it so that the not you but the **next** person can read and understand what you're doing. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program, especially UserScripts that can break with site updates. As you have seen though, quiCKIE uses the absolute minimum in terms of site-specific code (Just this simple `else if` block), so each tracker we add should be quite stable for the long-term👍
+Clean code comes from writing it so that **next** person can read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad foe UserScripts, as they can break with site updates. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector in the `else if` block), so each tracker we add should be quite stable for the long-term 👍
 
 ---
 

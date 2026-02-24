@@ -61,20 +61,39 @@ Using the same unique tracker domain from step 2, we will add a new `else if` bl
 
     let allDownloadElements = document.querySelectorAll('a[href^="torrents.php?action=download&id="]')
 
+    let separator = getPageSeparator(allDownloadElements[0])
+
     for (let downloadElement of allDownloadElements) {
 
         let bunnyButton = createBunnyButton(downloadElement.href)
 
         downloadElement.insertAdjacentElement('afterend', bunnyButton)
-        downloadElement.insertAdjacentText('afterend', '|')
+        downloadElement.insertAdjacentText('afterend', separator)
 
     }
 
 }
 ```
-If you know some basic JavaScript, this block is pretty self-explanatory and you can probably figure it out from here. If not, read on for a detailed break-down of what's going on in this block of code...
+<details>
+<summary>Adding a UNIT3D Tracker</summary>
+
+If the tracker you are adding is running on UNIT3D, try using the special `unit3dTrackerHandling()` function, as you can see in `Oldtoons`... 
+```javascript
+} else if ( trackerDomain == 'oldtoons' ) {
+    // ----------------------------------- OldToons -----------------------------------
+    // Browse | Details | Homepage | Playlists | Similar
+
+    unit3dTrackerHandling('a[href^="https://oldtoons.world/torrents/download/"]')
+
+}
+```
+
+This special `unit3dTrackerHandling()` function is based on what the layout of `Oldtoons`, so is untested on other UNIT3D trackers. However, there's a reason you should try using it, it tries to make BunnyButtons more reliable on the search page.
+</details>
+
+If you know some basic JavaScript, this block is pretty self-explanatory and you can probably figure it out from here. If not, let me explain what you need to edit...
  
-First of all, you may notice a lot of these `else if` blocks look very similar if not identical to one another, this is because a lot of sites are using the same underlying framework (Gazelle, UNIT3D, etc). The main thing to edit in this block is the line that finds all the download buttons at once using a [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors)...
+The only thing  you really need to change in this block is the line that finds all the download buttons at once using a [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors)...
 ```javascript
     let allDownloadElements = document.querySelectorAll('a[href^="torrents.php?action=download&id="]')
 ```
@@ -90,20 +109,12 @@ Now that we know how they all look, we need to identify a common pattern between
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Edit the CSS selector so that it's appropriate for the download buttons of the tracker you're adding. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. Again, make sure it is **only** matching the download buttons, not some other random elements on the page.
+Edit the CSS selector so that it will **only** match the download buttons. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you're done!
 
-When it generates the BunnyButton for each download button, this line of the block is telling it to use the value of the `href` attribute. If for some reason your download buttons have the torrentURL as a different attribute, you can specify that attribute name by changing `href`...
-
+If it doesn't work, hover over the BunnyButton and it will tell you what the torrentURL that it is using will be. If it doesn't look right, you may have to edit this line so that it is using the correct attribute of the download button, by default it uses the `href` attribute...
 ```javascript
             let bunnyButton = createBunnyButton(downloadElement.href)
 ```
-
-If that's working, the last thing to do is to make the bunnyButtons look good by adding the appropriate separator between the site's download button and the new BunnyButton, that's the line that looks like this...
-
-```javascript
-        downloadElement.insertAdjacentText('afterend', '|')
-```
-Some sites use a `|` separator, some use a blank space `  `, and some use a combination of both! It doesn't have to be perfect, but play around with this to make it look good.
 
 ℹ️ The `createBunnyButton()` function **requires** at-least a torrentURL, but it can also take 2 other optional arguments that may help in making the BunnyButton look good. Those 2 options are a **font-size** and a specific **text**, such as the `HD-Bits` block uses...
 

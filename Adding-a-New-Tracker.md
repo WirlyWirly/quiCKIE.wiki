@@ -75,9 +75,12 @@ Using the same unique tracker domain from step 2, we will add a new `else if` bl
 }
 ```
 <details>
+
 <summary>Adding a UNIT3D Tracker</summary>
 
+***
 If the tracker you are adding is running on UNIT3D, try using the special `unit3dTrackerHandling()` function, as you can see in `Oldtoons`... 
+
 ```javascript
 } else if ( trackerDomain == 'oldtoons' ) {
     // ----------------------------------- OldToons -----------------------------------
@@ -113,15 +116,19 @@ Therefore, the *CSS selector* I will be using to find all these download buttons
 
 Edit the CSS selector so that it will **only** match the download buttons. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you're done!
 
-If it doesn't work, hover over the BunnyButton and it will tell you what the torrentURL that it is using will be. If it doesn't look right, you may have to edit this line so that it is using the correct attribute of the download button, by default it uses the `href` attribute...
-```javascript
-            let bunnyButton = createBunnyButton(downloadElement.href)
-```
+***
 
 ℹ️ The `createBunnyButton()` function **requires** at-least a torrentURL, but it can also take 2 other optional arguments that may help in making the BunnyButton look good. Those 2 options are a **font-size** and a specific **text**, such as the `HD-Bits` block uses...
 
 ```javascript
         let bunnyButton = createBunnyButton(downloadElement.href, '140%', '🐰')
+```
+
+***
+If it doesn't work, hover over the BunnyButton and it will tell you what the torrentURL that it is using will be. If it doesn't look right, you may have to edit this line so that it is using the correct attribute of the download button, by default it uses the `href` attribute...
+
+```javascript
+            let bunnyButton = createBunnyButton(downloadElement.href)
 ```
 
 In this case, we're increasing the font to `140%` so that the BunnyButton is the same size as the other buttons on the page and we're replacing the default `<space>🐰<space>` text with `🐰`, which just removes those spaces because the other buttons don't have them so it makes for a weird gap.

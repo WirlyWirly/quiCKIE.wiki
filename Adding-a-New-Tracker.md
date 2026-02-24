@@ -89,6 +89,8 @@ If the tracker you are adding is running on UNIT3D, try using the special `unit3
 ```
 
 This special `unit3dTrackerHandling()` function is based on what the layout of `Oldtoons`, so is untested on other UNIT3D trackers. However, there's a reason you should try using it, it tries to make BunnyButtons more reliable on the search page.
+***
+
 </details>
 
 If you know some basic JavaScript, this block is pretty self-explanatory and you can probably figure it out from here. If not, let me explain what you need to edit...

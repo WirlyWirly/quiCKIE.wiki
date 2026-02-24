@@ -91,7 +91,7 @@ If the tracker you are adding is running on UNIT3D, try using the special `unit3
 }
 ```
 
-This special `unit3dTrackerHandling()` function is based on what the layout of `Oldtoons`, so is untested on other UNIT3D trackers. However, there's a reason you should try using it, it tries to make BunnyButtons more reliable on the search page.
+This special `unit3dTrackerHandling()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should try using it is because it has some more advanced functionality that tries to make BunnyButtons more reliable on the search page.
 ***
 
 </details>

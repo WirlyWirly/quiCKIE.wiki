@@ -116,7 +116,7 @@ Therefore, the *CSS selector* I will be using to find all these download buttons
 
 Edit the CSS selector so that it will **only** match the download buttons. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you're done!
 
-***
+---
 
 ℹ️ The `createBunnyButton()` function **requires** at-least a torrentURL, but it can also take 2 other optional arguments that may help in making the BunnyButton look good. Those 2 options are a **font-size** and a specific **text**, such as the `HD-Bits` block uses...
 
@@ -124,7 +124,8 @@ Edit the CSS selector so that it will **only** match the download buttons. If yo
         let bunnyButton = createBunnyButton(downloadElement.href, '140%', '🐰')
 ```
 
-***
+---
+
 If it doesn't work, hover over the BunnyButton and it will tell you what the torrentURL that it is using will be. If it doesn't look right, you may have to edit this line so that it is using the correct attribute of the download button, by default it uses the `href` attribute...
 
 ```javascript

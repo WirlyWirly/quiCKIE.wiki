@@ -123,7 +123,7 @@ if ( trackerDomain == 'animebytes' ) {
         // ---------- REQUIRED ----------
 
         // A CSS selector that is unique to ONLY the download elements (download buttons)
-        downloadElementsSelector: 'a[href^="/torrent/"][title="Download torrent"]', // REQUIRED: Any valid CSS selector unique to only the download elements
+        downloadElementsSelector: 'a[href^="/torrent/"][title="Download torrent"]', // Any valid CSS selector unique to only the download elements
 
         // ---------- OPTIONAL ----------
         

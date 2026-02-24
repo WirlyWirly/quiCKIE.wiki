@@ -138,11 +138,11 @@ In this case, we're increasing the font to `140%` so that the BunnyButton is the
 
 After adding a new tracker, do a few test downloads on each `@match` url to make sure your settings are saving/loading and the BunnyButtons are working properly. 
 
-If your new tracker is working, you can submit your code to be added to quiCKIE, that way it doesn't get deleted whenever the script updates. Make a pull-request, open an issue with your new code, or post it in the forums (assuming I'm a member of the community you're posting in).
+If your new tracker is working, you can submit a pull request so your code can be added to quiCKIE, that way it doesn't get deleted whenever the script updates. **I am no longer accepting forums based submissions**, except for reputable and well-known trackers at my discretion. quiCKIE can handle just about any tracker and there are a TON of niche trackers out there, so I don't want to keep copy-pasting code where it needs to go.
 
  ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-Clean code comes from writing it so that **next** person can read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad foe UserScripts, as they can break with site updates. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector in the `else if` block), so each tracker we add should be quite stable for the long-term 👍
+Clean code comes from writing it so that **next** person can read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad for UserScripts, as they can break with site updates. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector in the `else if` block), so each tracker we add should be quite stable for the long-term 👍
 
 ---
 

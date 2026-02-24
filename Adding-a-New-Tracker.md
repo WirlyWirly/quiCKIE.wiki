@@ -91,7 +91,7 @@ This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoo
 
 If you know some basic JavaScript, this `if` block is pretty self-explanatory and you can probably figure it out from here. If not, let me explain...
  
-The only thing you need to edit is the [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors) that will be used to find all the download buttons at once...
+The only thing you **must** edit is the [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors) that will be used to find all the download buttons at once...
 ```javascript
     downloadElementsSelector: 'a[href^="torrents.php?action=download&id="]',
 ```
@@ -102,16 +102,16 @@ To determine this CSS selector, first inspect the site's HTML to get an idea of 
 <a href="torrents.php?action=download&id=123&authkey=abc123&torrent_pass=abc123" title="Download">DL</a>
 ```
   
-Now that we know how they all look, we need to identify a pattern that is **unique** to the download buttons. In this case, the pattern I see that is unique to **only** the download buttons is that they are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
+Now that we know how they all look, we need to identify a pattern that is **unique** to the download buttons. In this case, the pattern I see is that the download buttons are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
 
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Edit the CSS selector so that it will **only** match the download buttons. If your CSS selector is correct, you should then see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you're done!
+Once you have determined a CSS selector that will **only** match the download buttons, you should see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you know it's working! The only thing left is to test it on the different `@match` urls from step #1 and make sure it works without looking too janky.
 
 ---
 
-ℹ️ Other than the required `downloadElementsSelector` line, there are more *optional* lines you can include in the `trackerHandlingOptions` to make your BunnyButtons either more presentable or for troubleshooting. I have listed them all and explained their usage in the `AnimeBytes` block...
+ℹ️ Other than the required `downloadElementsSelector` line, there are more *optional* lines you can include in the `trackerHandlingOptions` to make your BunnyButtons either look better or for troubleshooting. I have listed them all and explained their usage in the `AnimeBytes` block...
 
 ```javascript
 if ( trackerDomain == 'animebytes' ) {
@@ -160,10 +160,9 @@ if ( trackerDomain == 'animebytes' ) {
 ```
 
 # Contributing Your Code
+If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you can submit a **pull request** so your code can be merged into quiCKIE, that way it doesn't get deleted whenever the script updates. 
 
-After adding a new tracker, do a few test downloads on each `@match` url to make sure your settings are saving/loading and the BunnyButtons are working properly. 
-
-If your new tracker is working, you can submit a pull request so your code can be added to quiCKIE, that way it doesn't get deleted whenever the script updates. **I am no longer accepting forums based submissions**, except for reputable and well-known trackers at my discretion. quiCKIE can handle just about any tracker and there are a TON of niche trackers out there, so I don't want to keep copy-pasting code where it needs to go.
+**I am not accepting forums based submissions**, except for reputable and well-known trackers at my discretion. quiCKIE can handle just about any tracker and there are a TON of niche trackers out there, so I don't want to keep copy-pasting code where it needs to go.
 
  ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 

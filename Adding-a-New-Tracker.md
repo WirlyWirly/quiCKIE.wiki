@@ -131,13 +131,13 @@ if ( trackerDomain == 'animebytes' ) {
         bunnyButtonfontSize: 'inherit', // Default == 'inherit' || Options == Any percentile
         
         // The text that will be displayed by this bunnyButton
-        bunnyButtonText: ' 🐰 ', // Default == ' 🐰 ' || Options == Any string (text) (Usually just using this to remove the surrounding spaces when the other buttons don't have any; '🐰')
+        bunnyButtonText: ' 🐰 ', // Default == ' 🐰 ' || Options == Any string (text) (Usually this is just used to remove the surrounding spaces when the other buttons on the tracker don't have any; '🐰')
 
         // The attribute name that contains the torrentURL
         torrentURLAttribute: 'href', // Default == 'href' || Options == Any string corresponding to the attribute name
 
         // The separator used between the bunnyButton and the download button
-        separator: 'automatic', // Default == 'automatic' || options == 'automatic' | Any String (text) | false
+        separator: 'automatic', // Default == 'automatic' || options == 'automatic' | Any string (text) | false
 
         // If the bunnyButton should be placed after the downloadElement.parentElement, which may put it on the same row as the downloadElement
         bunnyButtonParentPlacement: false, // Default == false || Options == true|false

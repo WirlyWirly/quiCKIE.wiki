@@ -37,6 +37,8 @@ To integrate your UserScript with quiCKIE, only the `data-quickie_torrenturl` at
 
 Including this attribute will allow users that have enabled `On + 🌎` to use the BunnyButton settings of the specified tracker. This is useful if your `DL` elements link to a tracker other than the one being browsed from. If this attribute is not included, the BunnyButtons for your `DL` elements will use the same settings as the other BunnyButtons on the page.
 
+---
+
 ### `data-quickie_separator` 
 **Acceptable Value**: *Any String*
 

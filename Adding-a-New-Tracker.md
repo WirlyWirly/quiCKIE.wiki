@@ -7,12 +7,12 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker �
 
 # The 3 Steps to Adding a New Tracker to quiCKIE*
 
-1) Add the appropriate `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
+1) Add the relevant `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
-2) Add the **trackerDomain** and **settingsLabel** so that it will appear as an entry in the settings panel. *[Alphabetical]*
+2) Add the tracker to the settings panel *[Alphabetical]*
     * *Search for the `@quickieSettingsPanelEntries` section for examples and placement*
 
-3) Insert another `if` block to handle the torrent page(s) of the new site. *[Alphabetical]*
+3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
     * *Search for the `@trackerSpecificHandling` section for examples and placement*
  
 # Example: Adding PassThePopcorn
@@ -21,9 +21,9 @@ Here is a working example of how one would add **PassThePopcorn** to quiCKIE
 ### 1) Add the relevant `@match` lines
 Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches these URL's, so if the site has download buttons on various pages, you'll want to find them all.
 
-ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless you absolutely must use one somewhere else in the URL
-
 ⚠️ Do NOT just blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. Take the time to find the URLs for which quiCKIE is actually relevant.
+
+ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary
 
 ```javascript
 // @match   https://passthepopcorn.me/torrents.php?id=*
@@ -32,7 +32,9 @@ Near the top of the script, add all the relevant `@match` lines for the new site
 ### 2) Add the Tracker to the Settings Panel
 Using the unique part of the site domain, add the tracker and a TitleCase label as an entry in the settings panel *[Alphabetical]*
 
-Here is the `@quickieSettingsPanelEntries` section of the script with the examples, adding a tracker in this section will include\generate all the settings for that unique domain.
+Here is the `@quickieSettingsPanelEntries` section of the script for placement and examples. By simply adding a new line for the tracker, quiCKIE will include it in the settings panel.
+
+This unique *tracker domain* will be used again in *step 3*
 
 ```javascript
 const settingsPanelEntries = {
@@ -107,7 +109,7 @@ Now that we know how they all look, we need to identify a pattern that is **uniq
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Once you have determined a CSS selector that will **only** match the download buttons, you should see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you know it's working! The only thing left is to test it on the different `@match` urls from step #1 and make sure it works without looking too janky.
+Once you have determined a CSS selector that will **only** match the download buttons, you should see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you know it's working! The only thing left is to test it on the different `@match` urls from *step 1* and make sure it works without looking too janky.
 
 ---
 
@@ -160,13 +162,13 @@ if ( trackerDomain == 'animebytes' ) {
 ```
 
 # Contributing Your Code
-If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you can submit a **pull request** so your code can be merged into quiCKIE, that way we all benefit and it doesn't get deleted whenever the script updates. 
+If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you can submit a **pull request** so your code can be merged into quiCKIE, that way everyone benefits and your edits doesn't get deleted whenever the script updates.
+
+**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it... quiCKIE can handle just about any tracker and there are a **ton** of niche ones out there. I don't want to keep manually copy-pasting code into the script whenever someone wants to add a tracker that I've never heard of.
 
 ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it... quiCKIE can handle just about any tracker and there are a **ton** of niche trackers out there, so I don't want to keep copy-pasting code into the script whenever someone wants to add a tracker nobody has ever heard of.
-
-ℹ️ Clean code comes from writing it so that the **next** person can read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad for UserScripts, as they can break with site updates. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍
+ℹ️ Clean code comes from writing it so that the **next** person can quickly read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad for UserScripts, which can break with site updates and thus require periodic maintenance. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍
 
 ---
 

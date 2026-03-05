@@ -32,9 +32,13 @@ For further details on this process, search for and jump to the `@thirdPartyInte
 # Optional Dataset Attributes
 To integrate your UserScript with quiCKIE, only the `data-quickie_torrenturl` attribute is required. However, there are some optional attributes you may include in your `DL` element that quiCKIE will check for and act on with every loop.
 
+### `data-quickie_tracker`
+**Acceptable Value**: *A Tracker Name as listed in the quiCKIE settings panel*
+
+Including this attribute will allow users that have enabled `On + 🌎` to use the BunnyButton settings of the specified tracker. This is useful if your `DL` elements link to a tracker other than the one being browsed from. If this attribute is not included, the BunnyButtons for your `DL` elements will use the same settings as the other BunnyButtons on the current tracker.
+
 ### `data-quickie_separator` 
 **Acceptable Value**: *Any String*
-
 
 This attribute will specify what the separator between your `DL` element and the generated BunnyButton will be. Common separators include `|`, ` `, `  |  `, etc. If this attribute is not specified, quiCKIE will use the same separator as all the other BunnyButtons that have already been created. This is useful if your `DL` elements are presented differently than the rest and would look weird if they used the default separator.
 

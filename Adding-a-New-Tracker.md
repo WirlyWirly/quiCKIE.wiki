@@ -5,7 +5,7 @@ In that effort, I have written the script itself and this guide in such a way as
 
 If you know how to copy-paste, you're qualified to add or maintain a tracker 👍
 
-# The 3 Steps to Adding a New Tracker to quiCKIE*
+# The 3 Steps*
 
 1) Add the relevant `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 

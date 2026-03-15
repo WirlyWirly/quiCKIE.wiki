@@ -14,7 +14,7 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker ðŸ‘
 
 3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
     * *Search for the `@trackerSpecificHandling` section for examples and placement*
-    * *If you are adding a `UNIT3D` tracker, be sure to use the special `unit3dTrackerHandler()` as explained below*
+    * *If you are adding a ***UNIT3D*** tracker, be sure to use the special `unit3dTrackerHandler()` as explained below*
  
 # Example: Adding PassThePopcorn
 Here is a working example of how one would add **PassThePopcorn** to quiCKIE

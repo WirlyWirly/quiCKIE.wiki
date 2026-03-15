@@ -55,11 +55,13 @@ We now need to let quiCKIE know how it can find all the download buttons for thi
 
 Using the same unique tracker domain from *step 2*, we will add a new `else if` block to the existing chain *[Alphabetical]*. The simplicity of this allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
+
 <details>
-<summary>Handling a UNIT3D Tracker </summary>
+<summary>UNIT3D Tracker Handling</summary>
+
 If the tracker you are adding is running on ***UNIT3D***, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
-This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it on UNIT3D trackers is because it has some more advanced functionality that tries to make BunnyButtons more reliable on the search page...
+This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it on UNIT3D trackers is because it has some specific functionality to make quiCKIE more reliable...
 
 ```javascript
 } else if ( trackerDomain == 'oldtoons' ) {
@@ -73,7 +75,6 @@ This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoo
 
 ***
 </details>
-
 
 
 ```javascript

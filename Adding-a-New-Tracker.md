@@ -14,6 +14,7 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker ðŸ‘
 
 3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
     * *Search for the `@trackerSpecificHandling` section for examples and placement*
+    * *If you are adding a `UNIT3D` tracker, be sure to use the special `unit3dTrackerHandler()` as explained below*
  
 # Example: Adding PassThePopcorn
 Here is a working example of how one would add **PassThePopcorn** to quiCKIE
@@ -54,25 +55,9 @@ We now need to let quiCKIE know how it can find all the download buttons for thi
 
 Using the same unique tracker domain from *step 2*, we will add a new `else if` block to the existing chain *[Alphabetical]*. The simplicity of this allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
-```javascript
-} else if ( trackerDomain == 'passthepopcorn' ) {
-    // ----------------------------------- PassThepopcorn -----------------------------------
-    // Film
-    
-    let trackerHandlingOptions = {
-        downloadElementsSelector: 'a[href^="torrents.php?action=download&id="]',
-    }
-
-    quickieTrackerHandler(trackerHandlingOptions)
-
-}
-```
 <details>
-
-<summary>Special UNIT3D Tracker function</summary>
-
-***
-If the tracker you are adding is running on UNIT3D, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
+<summary>Handling a UNIT3D Tracker </summary>
+If the tracker you are adding is running on ***UNIT3D***, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
 This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it on UNIT3D trackers is because it has some more advanced functionality that tries to make BunnyButtons more reliable on the search page...
 
@@ -86,10 +71,24 @@ This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoo
 } 
 ```
 
-
 ***
-
 </details>
+
+
+
+```javascript
+} else if ( trackerDomain == 'passthepopcorn' ) {
+    // ----------------------------------- PassThepopcorn -----------------------------------
+    // Film
+    
+    let trackerHandlingOptions = {
+        downloadElementsSelector: 'a[href^="torrents.php?action=download&id="]',
+    }
+
+    quickieTrackerHandler(trackerHandlingOptions)
+
+}
+```
 
 If you know some basic JavaScript, this `if` block is pretty self-explanatory and you can probably figure it out from here. If not, let me explain...
  

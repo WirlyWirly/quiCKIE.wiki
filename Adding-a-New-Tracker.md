@@ -150,6 +150,10 @@ if ( trackerDomain == 'animebytes' ) {
         // If quiCKIE should attach the right-click PresetsMenu to the new bunnyButtons
         callAttachPresetsMenu: true, // Default == true || Options == true|false
 
+        // If quiCKIE should force paginationLooping on the current page (Only use this on pages that actually contain pagination)
+        // Example: trackerURL.match(/pageURLRegex/) ? trackerHandlingOptions.forcePaginationLooping = true : null
+        forcePaginationLooping: false, // Default == false || Options == true|false
+
         // If quiCKIE should mark and keep track of already processed downloadElements (Only useful when dealing with advanced pagination)
         trackProcessedDownloadElements: false, // Default == false || Options == true|false
 

@@ -118,48 +118,56 @@ Once you have determined a CSS selector that will **only** match the download bu
 ```javascript
 if ( trackerDomain == 'animebytes' ) {
     // ----------------------------------- AnimeBytes -----------------------------------
-    // Browse | Collages | Company | Series 
+    // Bookmarks | Browse | Collages | Company | Series
 
     let trackerHandlingOptions = {
-        
+
         // ---------- REQUIRED ----------
 
-        // A CSS selector that is unique to ONLY the download elements (download buttons)
-        downloadElementsSelector: 'a[href^="/torrent/"][title="Download torrent"]', // Any valid CSS selector unique to only the download elements
+        // A valid CSS selector that is unique to ONLY the download elements (download buttons)
+        downloadElementsSelector: 'a[href^="/torrent/"][title="Download torrent"]', 
 
         // ---------- OPTIONAL ----------
-        
-        // The font-size of the BunnyButton, for re-sizing the displayed bunnyButton
+
+        // The font-size of the bunnyButton, for re-sizing the displayed bunnyButton
         bunnyButtonfontSize: 'inherit', // Default == 'inherit' || Options == Any percentile
-        
+
         // The text that will be displayed by this bunnyButton
         bunnyButtonText: ' 🐰 ', // Default == ' 🐰 ' || Options == Any string (text) (Usually this is just used to remove the surrounding spaces when the other buttons on the tracker don't have any; '🐰')
 
-        // The attribute name that contains the torrentURL
-        torrentURLAttribute: 'href', // Default == 'href' || Options == Any string corresponding to the attribute name
+        // If the bunnyButton should be placed after the downloadElement.parentElement, which may result in the bunnyButton being on the same row as the downloadElement
+        bunnyButtonParentPlacement: false, // Default == false || Options == true|false
 
         // The separator used between the bunnyButton and the download button
         separator: 'automatic', // Default == 'automatic' || options == 'automatic' | Any string (text) | false
 
-        // If the bunnyButton should be placed after the downloadElement.parentElement, which may put it on the same row as the downloadElement
-        bunnyButtonParentPlacement: false, // Default == false || Options == true|false
+        // If quiCKIE should repeatedly check for new download elements, which works as a simple approach to handling pagination (Only use this on pages that actually contain pagination)
+        // Example: trackerURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null
+        enablePaginationLooping: false, // Default == false || Options == true|false
 
-        // If quiCKIE should ALWAYS download the .torrent file through the browser before sending it to qui
+        // The css style properties that will be applied to this bunnyButton
+        bunnyButtonAltStyles: '', // Default == '' || Options = Additional style properties to apply to the bunnyButtons (Useful when doing a torrentURL.match() on certain pages because they have large bar\text buttons and you want to make the bunnyButton fit in better on that page)
+
+        // Additional classes that will be added to each bunnyButton (Useful for advanced styling)
+        bunnyButtonAddClasses: [], // Default == [] || Options = An array of class names, each of which will be added to the bunnyButtons
+
+        // The attribute name that contains the torrentURL
+        torrentURLAttribute: 'href', // Default == 'href' || Options == Any string corresponding to a attribute name of the download element
+
+        // If quiCKIE should ALWAYS download the .torrent file through the browser before sending it to the torrent client (Useful if the torrentURL authentication doesn't actually work)
+        // Magnet links are ALWAYS sent directly to the torrent client, as they are not proper http links that can be downloaded through the browser
         forceTorrentFile: false, // Default == false || Options == true|false
+
+        // If quiCKIE should mark already processed downloadElements (Only useful when dealing with advanced pagination)
+        trackProcessedDownloadElements: false, // Default == false || Options == true|false
 
         // If quiCKIE should attach the right-click PresetsMenu to the new bunnyButtons
         callAttachPresetsMenu: true, // Default == true || Options == true|false
 
-        // If quiCKIE should force paginationLooping on the current page (Only use this on pages that actually contain pagination)
-        // Example: trackerURL.match(/pageURLRegex/) ? trackerHandlingOptions.forcePaginationLooping = true : null
-        forcePaginationLooping: false, // Default == false || Options == true|false
-
-        // If quiCKIE should mark and keep track of already processed downloadElements (Only useful when dealing with advanced pagination)
-        trackProcessedDownloadElements: false, // Default == false || Options == true|false
-
     }
 
     quickieTrackerHandler(trackerHandlingOptions)
+
 
 }
 

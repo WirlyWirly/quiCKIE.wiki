@@ -26,11 +26,11 @@ Here is a working example of how one would add **PassThePopcorn** to quiCKIE, th
 <br>
 
 ### 1) Add the relevant `@match` lines
-Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include each of those URL's.
+Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include a `@match` for each of those URL's.
 
-⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources and confusing console errors. Take the time to find the URLs for which quiCKIE is actually relevant
+⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources and will display confusing console errors. Take the time to find the URLs for which quiCKIE is actually relevant.
 
-ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary
+ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary.
 
 ```javascript
 // @match   https://passthepopcorn.me/torrents.php?id=*
@@ -43,7 +43,7 @@ Using the unique part of the site domain, add the tracker and a TitleCase label 
 
 Here is the `@quickieSettingsPanelEntries` section of the script for placement and examples. By simply adding a new line for the tracker, quiCKIE will include it in the settings panel.
 
-ℹ️ This unique *tracker domain* will be used again in *step 3*
+ℹ️ This unique *tracker domain* will be used again in *step 3* and throughout the script itself
 
 ```javascript
 const settingsPanelEntries = {

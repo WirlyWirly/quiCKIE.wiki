@@ -146,7 +146,7 @@ if ( trackerDomain == 'animebytes' ) {
         enablePaginationLooping: false, // Default == false || Options == true|false
 
         // The css style properties that will be applied to this bunnyButton
-        bunnyButtonAltStyles: '', // Default == '' || Options = Additional style properties to apply to the bunnyButtons (Useful when doing a torrentURL.match() on certain pages because they have large bar\text buttons and you want to make the bunnyButton fit in better on that page)
+        bunnyButtonAddStyles: '', // Default == '' || Options = Additional style properties to apply to the bunnyButtons (Useful when you want to style the bunnyButtons to better fit the page)
 
         // Additional classes that will be added to each bunnyButton (Useful for advanced styling)
         bunnyButtonAddClasses: [], // Default == [] || Options = An array of class names, each of which will be added to the bunnyButtons

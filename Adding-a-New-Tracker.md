@@ -67,8 +67,6 @@ Using the same unique tracker domain from *step 2*, we will add a new `else if` 
 
 ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing
 
-<br>
-
 #### UNIT3D Tracker Handling
 
 <details>
@@ -76,7 +74,7 @@ Using the same unique tracker domain from *step 2*, we will add a new `else if` 
 
 If the tracker you are adding is running on ***UNIT3D***, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
-This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it is because it has specific code to make quiCKIE more reliable\seamless on UNIT3D trackers...
+This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should want to use it is because the code was written to provide a more reliable\seamless experience on compatible UNIT3D trackers...
 
 ```javascript
 } else if ( trackerDomain == 'oldtoons' ) {

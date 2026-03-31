@@ -118,7 +118,7 @@ To determine this CSS selector, first inspect the site's HTML to get an idea of 
 <a href="torrents.php?action=download&id=123&authkey=abc123&torrent_pass=abc123" title="Download">DL</a>
 ```
   
-Now that we know how they all look, we need to identify a pattern that is **unique** to the download buttons. In this case, the pattern I see is that the download buttons are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
+Now that we know how they all look, we need to identify the most **specific** pattern that is also **unique** to the download buttons. In this case, the pattern I see is that the download buttons are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
 
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`

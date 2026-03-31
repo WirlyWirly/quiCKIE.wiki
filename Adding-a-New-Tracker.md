@@ -21,7 +21,7 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker ðŸ‘
 <br>
 
 # Example: Adding PassThePopcorn
-Here is a working example of how one would add **PassThePopcorn** to quiCKIE, though this process can be applied to mode trackers*
+Here is a working example of how one would add **PassThePopcorn** to quiCKIE, though this process can be applied to most trackers*
 
 <br>
 
@@ -207,4 +207,4 @@ If your new tracker is working, you have tested it on all the `@match` urls, and
 
 ---
 
-\* The first 2 steps are consistent, but step #3 works for *most* trackers. *MyAnonaMouse* for example requires a special approach because it loads torrents dynamically only *after* the page itself is already loaded. This means that when the script first runs, there are no torrents on the page yet, so nothing appears to happen. If your tracker does this, step #3 can be much more involved and you will likely need to know more JavaScript than I have briefly explained in this guide. You may find the `else if` block of *MyAnonaMouse* to be helpful.
+\* The first 2 steps are consistent, but step #3 works for *most* trackers. The most common issue is that some trackers are using *pagination*, which is when the page loads *first* and after a slight delay the torrents themselves are loaded. This behavior results in there not being any DL buttons when quiCKIE first runs, so nothing appears to happen. If your tracker does this, you can either setup proper [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) for a more seamless experience (as demonstrated in the `MyAnonaMouse` and `Redacted` blocks), or for a simple approach use the optional `enablePaginationLooping` property as explained in the `AnimeBytes` block.

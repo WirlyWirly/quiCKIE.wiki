@@ -20,9 +20,9 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker �
 Here is a working example of how one would add **PassThePopcorn** to quiCKIE
 
 ### 1) Add the relevant `@match` lines
-Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches these URL's, so if the site has download buttons on various pages, you'll want to find them all.
+Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include each of those URL's.
 
-⚠️ Do NOT just blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. Take the time to find the URLs for which quiCKIE is actually relevant.
+⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources and confusing console errors. Take the time to find the URLs for which quiCKIE is actually relevant
 
 ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary
 
@@ -35,7 +35,7 @@ Using the unique part of the site domain, add the tracker and a TitleCase label 
 
 Here is the `@quickieSettingsPanelEntries` section of the script for placement and examples. By simply adding a new line for the tracker, quiCKIE will include it in the settings panel.
 
-This unique *tracker domain* will be used again in *step 3*
+ℹ️ This unique *tracker domain* will be used again in *step 3*
 
 ```javascript
 const settingsPanelEntries = {
@@ -55,6 +55,7 @@ We now need to let quiCKIE know how it can find all the download buttons for thi
 
 Using the same unique tracker domain from *step 2*, we will add a new `else if` block to the existing chain *[Alphabetical]*. The simplicity of this allows for easy contributions and maintenance, so we don't want to over-complicate this...
 
+ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing
 
 <details>
 <summary>UNIT3D Tracker Handling</summary>
@@ -109,11 +110,13 @@ Now that we know how they all look, we need to identify a pattern that is **uniq
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Once you have determined a CSS selector that will **only** match the download buttons, you should see BunnyButtons being generated for each download button. You can now try clicking a BunnyButton and if it gets added to qui then you know it's working! The only thing left is to test it on the different `@match` urls from *step 1* and make sure it works without looking too janky.
+Once you have determined a valid CSS selector that will **only** match the download buttons, you should then start seeing BunnyButtons. The last thing to do is to test the BunnyButtons on each `@match` url from *step 1* to make sure they're working\present and don't look too janky.
 
----
+# Optional `trackerHandlingOptions`
 
-ℹ️ Other than the required `downloadElementsSelector` line, there are more *optional* lines you can include in the `trackerHandlingOptions` to make your BunnyButtons either look better or for troubleshooting. I have listed them all and explained their usage in the `AnimeBytes` block...
+Other than the required `downloadElementsSelector` line, there are *optional* properties you may include in the `trackerHandlingOptions` to make your BunnyButtons either look better or for troubleshooting. I have listed and explained their usage in the `AnimeBytes` block.
+
+ℹ️ For advanced styling, you can use the `waitForElement()` function to further customize the look of BunnyButtons after they have been generated. See the `Empornium` and `MyAnonaMouse` blocks for examples.
 
 ```javascript
 if ( trackerDomain == 'animebytes' ) {
@@ -129,40 +132,40 @@ if ( trackerDomain == 'animebytes' ) {
 
         // ---------- OPTIONAL ----------
 
-        // The font-size of the bunnyButton, for re-sizing the displayed bunnyButton
-        bunnyButtonfontSize: 'inherit', // Default == 'inherit' || Options == Any percentile
+        // The font-size of each bunnyButton, useful for re-sizing them to better fit the page
+        bunnyButtonfontSize: 'inherit', // Default == 'inherit' || Options == Any percentile | A valid 'font-size' css value
 
-        // The text that will be displayed by this bunnyButton
-        bunnyButtonText: ' 🐰 ', // Default == ' 🐰 ' || Options == Any string (text) (Usually this is just used to remove the surrounding spaces when the other buttons on the tracker don't have any; '🐰')
+        // The text that will be displayed by each bunnyButton, useful for advanced styling or to remove the surrounding spaces to better fit the page; '🐰'
+        bunnyButtonText: ' 🐰 ', // Default == ' 🐰 ' || Options == Any string 
 
         // If the bunnyButton should be placed after the downloadElement.parentElement, which may result in the bunnyButton being on the same row as the downloadElement
-        bunnyButtonParentPlacement: false, // Default == false || Options == true|false
+        bunnyButtonParentPlacement: false, // Default == false || Options == true | false
 
-        // The separator used between the bunnyButton and the download button
-        separator: 'automatic', // Default == 'automatic' || options == 'automatic' | Any string (text) | false
+        // The separator used between the bunnyButton and the downloadElement
+        elementsSeparator: 'automatic', // Default == 'automatic' || options == 'automatic' | Any string | false
 
-        // If quiCKIE should repeatedly check for new download elements, which works as a simple approach to handling pagination (Only use this on pages that actually contain pagination)
-        // Example: trackerURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null
-        enablePaginationLooping: false, // Default == false || Options == true|false
+        // If quiCKIE should repeatedly check for new download elements, which works as a simple approach for handling pagination
+        // Only use this on pages that actually contain pagination, which can be filtered by using an if check against the URL: trackerURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null
+        enablePaginationLooping: false, // Default == false || Options == true | false
 
-        // The css style properties that will be applied to this bunnyButton
-        bunnyButtonAddStyles: '', // Default == '' || Options = Additional style properties to apply to the bunnyButtons (Useful when you want to style the bunnyButtons to better fit the page)
+        // Additional CSS style properties that will be applied to each bunnyButton, useful for advanced styling
+        bunnyButtonAddStyles: '', // Default == '' || Options = A string containing css style properties
 
-        // Additional classes that will be added to each bunnyButton (Useful for advanced styling)
-        bunnyButtonAddClasses: [], // Default == [] || Options = An array of class names, each of which will be added to the bunnyButtons
+        // Additional class names that will be applied to each bunnyButton, useful for advanced styling
+        bunnyButtonAddClasses: [], // Default == [] || Options = An array of strings 
 
-        // The attribute name that contains the torrentURL
-        torrentURLAttribute: 'href', // Default == 'href' || Options == Any string corresponding to a attribute name of the download element
+        // The name of the downloadElement attribute that contains the torrentURL
+        downloadElementsTorrentURLAttribute: 'href', // Default == 'href' || Options == A string matching a attribute name of the download element
 
-        // If quiCKIE should ALWAYS download the .torrent file through the browser before sending it to the torrent client (Useful if the torrentURL authentication doesn't actually work)
+        // If quiCKIE should mark already processed downloadElements, useful when dealing with advanced pagination
+        downloadElementsTrackProcessed: false, // Default == false || Options == true | false
+
+        // If quiCKIE should ALWAYS download the .torrent file through the browser before sending it to the torrent client, useful if the torrentURL authentication doesn't actually work
         // Magnet links are ALWAYS sent directly to the torrent client, as they are not proper http links that can be downloaded through the browser
-        forceTorrentFile: false, // Default == false || Options == true|false
+        forceTorrentFile: false, // Default == false || Options == true | false
 
-        // If quiCKIE should mark already processed downloadElements (Only useful when dealing with advanced pagination)
-        trackProcessedDownloadElements: false, // Default == false || Options == true|false
-
-        // If quiCKIE should attach the right-click PresetsMenu to the new bunnyButtons
-        callAttachPresetsMenu: true, // Default == true || Options == true|false
+        // If quiCKIE should attach the right-click presetsMenu to the new bunnyButtons, useful for advanced presetsMenu manipulation
+        bunnyButtonAttachPresetsMenu: true, // Default == true || Options == true | false
 
     }
 
@@ -174,13 +177,13 @@ if ( trackerDomain == 'animebytes' ) {
 ```
 
 # Contributing Your Code
-If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you can submit a **pull request** so your code can be merged into quiCKIE, that way everyone benefits and your edits doesn't get deleted whenever the script updates.
-
-**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it... quiCKIE can handle just about any tracker and there are a **ton** of niche ones out there. I don't want to keep manually copy-pasting code into the script whenever someone wants to add a tracker that I've never heard of.
+If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you may submit a **pull request** so that your code can be merged into quiCKIE, that way everyone benefits and your edits don't get deleted whenever the script updates. As you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍
 
 ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-ℹ️ Clean code comes from writing it so that the **next** person can quickly read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program. This can be especially bad for UserScripts, which can break with site updates and thus require periodic maintenance. That said, as you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍
+**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it...
+
+ℹ️ Clean code comes from writing it so that the **next** person can quickly read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program.
 
 ---
 

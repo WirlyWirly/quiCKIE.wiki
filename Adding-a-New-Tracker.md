@@ -171,7 +171,6 @@ if ( trackerDomain == 'animebytes' ) {
 
     quickieTrackerHandler(trackerHandlingOptions)
 
-
 }
 
 ```

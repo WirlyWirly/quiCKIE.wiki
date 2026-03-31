@@ -5,7 +5,9 @@ In that effort, I have written the script itself and this guide in such a way as
 
 If you know how to copy-paste, you're qualified to add or maintain a tracker 👍
 
-# The 3 Steps*
+<br>
+
+# The 3 Steps
 
 1) Add the relevant `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
@@ -15,9 +17,13 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker �
 3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
     * *Search for the `@trackerSpecificHandling` section for examples and placement*
     * *If you are adding a ***UNIT3D*** tracker, be sure to use the special `unit3dTrackerHandler()` as explained below*
- 
+
+<br>
+
 # Example: Adding PassThePopcorn
-Here is a working example of how one would add **PassThePopcorn** to quiCKIE
+Here is a working example of how one would add **PassThePopcorn** to quiCKIE, though this process can be applied to mode trackers*
+
+<br>
 
 ### 1) Add the relevant `@match` lines
 Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include each of those URL's.
@@ -29,6 +35,8 @@ Near the top of the script, add all the relevant `@match` lines for the new site
 ```javascript
 // @match   https://passthepopcorn.me/torrents.php?id=*
 ```
+
+<br>
 
 ### 2) Add the Tracker to the Settings Panel
 Using the unique part of the site domain, add the tracker and a TitleCase label as an entry in the settings panel *[Alphabetical]*
@@ -50,6 +58,8 @@ const settingsPanelEntries = {
 }
 ```
 
+<br>
+
 ### 3) Add Tracker Specific Handling
 We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using an `else if` chain in the `@trackerSpecificHandling` section of the code.
 
@@ -57,12 +67,16 @@ Using the same unique tracker domain from *step 2*, we will add a new `else if` 
 
 ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing
 
+<br>
+
+#### UNIT3D Tracker Handling
+
 <details>
-<summary>UNIT3D Tracker Handling</summary>
+<summary>Click here if you are adding a UNIT3D Tracker</summary>
 
 If the tracker you are adding is running on ***UNIT3D***, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
-This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it on UNIT3D trackers is because it has some specific functionality to make quiCKIE more reliable...
+This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should use it is because it has specific code to make quiCKIE more reliable\seamless on UNIT3D trackers...
 
 ```javascript
 } else if ( trackerDomain == 'oldtoons' ) {
@@ -77,6 +91,7 @@ This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoo
 ***
 </details>
 
+<br>
 
 ```javascript
 } else if ( trackerDomain == 'passthepopcorn' ) {
@@ -111,6 +126,8 @@ Therefore, the *CSS selector* I will be using to find all these download buttons
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
 Once you have determined a valid CSS selector that will **only** match the download buttons, you should then start seeing BunnyButtons. The last thing to do is to test the BunnyButtons on each `@match` url from *step 1* to make sure they're working\present and don't look too janky.
+
+<br>
 
 # Optional `trackerHandlingOptions`
 
@@ -176,6 +193,8 @@ if ( trackerDomain == 'animebytes' ) {
 }
 
 ```
+
+<br>
 
 # Contributing Your Code
 If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you may submit a **pull request** so that your code can be merged into quiCKIE, that way everyone benefits and your edits don't get deleted whenever the script updates. As you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍

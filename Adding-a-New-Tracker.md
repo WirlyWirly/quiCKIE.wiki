@@ -47,14 +47,15 @@ Here is the `@quickieSettingsPanelEntries` section of the script for placement a
 
 ```javascript
 const settingsPanelEntries = {
-    // Each entry below uses the tracker's unique domain (lowercase) as the property, followed by the row label (TitleCase) as the value.
+    // Each line below uses the trackerDomain (lowercase) as the property, followed by the trackerLabel (TitleCase) as the value.
     // Keep the list alphabetical, as these entries will be used to generate a row for each tracker in the settings panel.
     // Example: https://broadcasthe.net/ --> broadcasthe
-    // Example: https://www.myanonamouse.net/ --> myanonamouse 
+    // Example: https://www.myanonamouse.net/ --> myanonamouse
 
     ...
     'passthepopcorn': 'PassThePopcorn',
     ...
+
 }
 ```
 
@@ -79,7 +80,7 @@ This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoo
 ```javascript
 } else if ( trackerDomain == 'oldtoons' ) {
     // ----------------------------------- OldToons -----------------------------------
-    // Browse | Details | Homepage | Playlists | Similar
+    // Bookmarks | Browse | Details | Homepage | Playlists | Similar
 
     unit3dTrackerHandler('a[href^="https://oldtoons.world/torrents/download/"]')
 
@@ -173,7 +174,7 @@ if ( trackerDomain == 'animebytes' ) {
         afterBunnyButtonCreation: false, // Default = false || options = false | function(bunnyButtons) {...}
 
         // If quiCKIE should repeatedly check for new download elements, which works as a simple approach for handling pagination
-        // Only use this on pages that actually contain pagination, which can be filtered by using an if check against the URL: trackerURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null
+        // Only use this on pages that actually contain pagination, which can be filtered by using an if check against the URL: pageURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null
         enablePaginationLooping: false, // Default = false || Options = true | false
 
         // The name of the downloadElement attribute that contains the torrentURL

@@ -132,7 +132,7 @@ Once you have determined a valid CSS selector that will **only** match the downl
 
 Other than the required `downloadElementsSelector` line, there are *optional* properties you may include in the `trackerHandlingOptions` to make your BunnyButtons either look better or for troubleshooting. I have listed and explained their usage in the `AnimeBytes` block.
 
-ℹ️ For advanced styling, the `afterBunnyButtonCreation` property allow you to define a function that will be run after all the BunnyButtons have been created. For example usage, see the `BakaBT`, `Empornium`, and `MyAnonaMouse` blocks
+ℹ️ For advanced styling, the optional `afterBunnyButtonCreation` property allows you to define a function that will be run after all the BunnyButtons have been created. For examples, see the `BakaBT`, `Empornium`, and `MyAnonaMouse` blocks
 
 ⚠️ quiCKIE is a **non-destructive** UserScript that does **not** break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
 

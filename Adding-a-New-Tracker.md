@@ -47,8 +47,9 @@ Here is the `@quickieSettingsPanelTrackers` section of the script for placement 
 
 ```javascript
 const settingsPanelTrackers = {
-    // Each line below uses the trackerDomain (lowercase) as the property, followed by the trackerLabel (TitleCase) as the value.
-    // Keep this list alphabetical,  a row for each tracker in the settings panel.
+    // Each line uses the trackerDomain (lowercase) as the property, followed by the trackerLabel (TitleCase) as the value 
+    // Keep this list alphabetical, as each tracker will appear as a row in the settingsPanel
+
     // Example: https://broadcasthe.net/ --> broadcasthe
     // Example: https://www.myanonamouse.net/ --> myanonamouse
     // Example: https://sukebei.nyaa.si/ --> nyaa

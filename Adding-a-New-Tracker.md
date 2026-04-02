@@ -26,7 +26,9 @@ Here is a working example of how one would add **PassThePopcorn** to quiCKIE, th
 <br>
 
 ### 1) Add the relevant `@match` lines
-Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*. The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include a `@match` for each of those URL's.
+Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*.
+
+The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include a `@match` for each of those URL's.
 
 ⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources and will display confusing console errors. Take the time to find the URLs for which quiCKIE is actually relevant.
 
@@ -64,9 +66,9 @@ const settingsPanelTrackers = {
 <br>
 
 ### 3) Add Tracker Specific Handling
-We now need to let quiCKIE know how it can find all the download buttons for this particular tracker so that it can generate a BunnyButton for each one. This is done using an `else if` chain in the `@trackerSpecificHandling` section of the code.
+Add a block to the `else if` chain in the `@trackerSpecificHandling` section of the code, which specifies to quiCKIE how to find all the download buttons for this particular tracker *[Alphabetical]*
 
-Using the same unique tracker domain from *step #2*, we will add a new `else if` block to the existing chain *[Alphabetical]*. The simplicity of this allows for easy contributions and maintenance, so we don't want to over-complicate this...
+Using the same unique tracker domain from *step #2*, we will add a new `else if` block to the existing chain. The simplicity of this allows for easy contributions and future maintenance, while still providing opportunities for more advanced options.
 
 ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing
 

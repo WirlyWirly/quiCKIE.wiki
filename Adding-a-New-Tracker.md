@@ -132,7 +132,7 @@ Once you have determined a valid CSS selector that will **only** match the downl
 
 Other than the required `downloadElementsSelector` line, there are *optional* properties you may include in the `trackerHandlingOptions` to make your BunnyButtons either look better or for troubleshooting. I have listed and explained their usage in the `AnimeBytes` block.
 
-ℹ️ For advanced styling, the optional `afterBunnyButtonCreation` property allows you to define a function that will be run after all the BunnyButtons have been created. For examples, see the `BakaBT`, `Empornium`, and `MyAnonaMouse` blocks
+ℹ️ For advanced styling or clean-up, the optional `afterBunnyButtonCreation` property allows you to define a function that will be run after all the BunnyButtons have been created. For examples, see the `BakaBT`, `Empornium`, and `MyAnonaMouse` blocks
 
 ⚠️ quiCKIE is a **non-destructive** UserScript that does **not** break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
 
@@ -141,7 +141,7 @@ if ( trackerDomain == 'animebytes' ) {
     // ----------------------------------- AnimeBytes -----------------------------------
     // Bookmarks | Browse | Collages | Company | Series
 
-    let trackerHandlingOptions = {
+     let trackerHandlingOptions = {
 
         // ---------- REQUIRED ----------
 
@@ -168,10 +168,10 @@ if ( trackerDomain == 'animebytes' ) {
         // Additional class names that will be applied to each bunnyButton, useful for advanced styling
         bunnyButtonAddClasses: [], // Default = [] || Options = An array of strings 
 
-        // A function that will be called after all the bunnyButtons have been created, useful for advanced styling
-        // The first argument of this function will be an array containing all the newly created bunnyButtons, see the BakaBT\Empornium\MyAnonaMouse blocks for examples
-        // ⚠️ quiCKIE is a NON-DESTRUCTIVE UserScript that does NOT destroy or break the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle when working with the DOM.
-        afterBunnyButtonCreation: false, // Default = false || options = false | function(bunnyButtons) {...}
+        // A function that will be called after all the bunnyButtons have been created, useful for advanced styling or further clean-up (see the BakaBT\Empornium\MyAnonaMouse blocks for examples)
+        // The 'elements' parameter will be an object consisting of three arrays: { bunnyButtons: [], downloadElements: [], pairedElements:[] } 
+        // ⚠️ quiCKIE is a NON-DESTRUCTIVE UserScript that does NOT break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
+        afterBunnyButtonCreation: false, // Default = false || options = false | function(elements) {...}
 
         // If quiCKIE should repeatedly check for new download elements, which works as a simple approach for handling pagination
         // Only use this on pages that actually contain pagination, which can be filtered by using an if check against the URL: pageURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null

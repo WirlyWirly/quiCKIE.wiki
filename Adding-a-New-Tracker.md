@@ -125,7 +125,7 @@ Now that we know how they all look, we need to identify a pattern that is **uniq
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Once you have determined a valid CSS selector that will **only** match the download buttons, you should then start seeing BunnyButtons. The last thing to do is to test the BunnyButtons on each `@match` url from *step 1* to make sure they're working\present and don't look too janky.
+Once you have determined a valid CSS selector that will **only** match the download buttons, you should then start seeing BunnyButtons. The last thing you should do is test the BunnyButtons on each `@match` url from *step #1* to make sure they're working and don't look too janky.
 
 <br>
 

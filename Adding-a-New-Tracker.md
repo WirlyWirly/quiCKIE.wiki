@@ -12,11 +12,11 @@ If you know how to copy-paste, you're qualified to add or maintain a tracker ðŸ‘
 1) Add the relevant `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
 2) Add the tracker to the settings panel *[Alphabetical]*
-    * *Search for the `@quickieSettingsPanelTrackers` section for examples and placement*
+    * Search for the `@quickieSettingsPanelTrackers` section for examples and placement
 
 3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
-    * *Search for the `@trackerSpecificHandling` section for examples and placement*
-    * *If you are adding a ***UNIT3D*** tracker, be sure to use the special `unit3dTrackerHandler()` as explained below*
+    * Search for the `@trackerSpecificHandling` section for examples and placement
+    * If you are adding a **UNIT3D** tracker, be sure to use the special `unit3dTrackerHandler()` as demonstrated below
 
 <br>
 

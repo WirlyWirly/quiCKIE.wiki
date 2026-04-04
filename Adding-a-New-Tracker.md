@@ -47,7 +47,9 @@ Using the unique part of the site domain, add the tracker as an entry in the set
 
 Here is the `@quickieSettingsPanelTrackers` section of the script for placement and examples. By simply adding a new entry for the tracker, quiCKIE will include it in the settings panel.
 
-ℹ️ This unique *primaryDomain* will be used again in *step #3* and throughout the script
+**Optional**: If the tracker has more than one domain that it can be accessed from, you may also include the `trackerDomains` property, in which you can provide an array (list) of different domain names. This will make it so that these domains all share the same settings: `trackerDomains: ['domain1', 'domain2', 'domain3'],`
+
+ℹ️ The unique *primaryDomain* will be used again in *step #3* and throughout the script
 
 ```javascript
 const settingsPanelTrackers = {

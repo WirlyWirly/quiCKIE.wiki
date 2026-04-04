@@ -32,7 +32,9 @@ The script will only run when you are on a page that matches one of these URL's,
 
 ⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources and will display confusing console errors. Take the time to find the URLs for which quiCKIE is actually relevant.
 
-ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey. To maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary.
+ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey, so to maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary.
+
+ℹ️ For more advanced URL matching, you may instead use `@include`, which has [regex](https://violentmonkey.github.io/api/matching/#include--exclude) support. See the `@include` line of `iptorrents` for an example.
 
 ```javascript
 // @match   https://passthepopcorn.me/torrents.php?id=*

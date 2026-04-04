@@ -41,23 +41,33 @@ The script will only run when you are on a page that matches one of these URL's,
 <br>
 
 ### 2) Add the Tracker to the Settings Panel
-Using the unique part of the site domain, add the tracker and a TitleCase label as an entry in the settings panel *[Alphabetical]*
+Using the unique part of the site domain, add the tracker as an entry in the settings panel *[Alphabetical]*
 
-Here is the `@quickieSettingsPanelTrackers` section of the script for placement and examples. By simply adding a new line for the tracker, quiCKIE will include it in the settings panel.
+Here is the `@quickieSettingsPanelTrackers` section of the script for placement and examples. By simply adding a new entry for the tracker, quiCKIE will include it in the settings panel.
 
-ℹ️ This unique *tracker domain* will be used again in *step #3* and throughout the script itself
+ℹ️ This unique *primaryDomain* will be used again in *step #3* and throughout the script
 
 ```javascript
 const settingsPanelTrackers = {
-    // Each line uses the trackerDomain (lowercase) as the property, followed by the trackerLabel (TitleCase) as the value 
     // Keep this list alphabetical, as each tracker here will appear as a row in the quiCKIE settings panel
+    
+    // Each tracker requires 3 things; A TitleCase name, the URL of the homepage, and the primaryDomain of the tracker
+    
+    // Here are examples of identify the domain of a tracker...
+    //  https://broadcasthe.net/ --> broadcasthe
+    //  https://www.myanonamouse.net/ --> myanonamouse
+    //  https://sukebei.nyaa.si/ --> nyaa
 
-    // Example: https://broadcasthe.net/ --> broadcasthe
-    // Example: https://www.myanonamouse.net/ --> myanonamouse
-    // Example: https://sukebei.nyaa.si/ --> nyaa
+    // If the tracker has more than 1 domain that it can be accessed from, you may also include an array of domain names. This will make it so that these domains all share the same settings.
+    // trackerDomains: ['domain1', 'domain2', 'domain3'],
 
     ...
-    'passthepopcorn': 'PassThePopcorn',
+    {
+        trackerName: 'PassThePopcorn',
+        homepageURL: 'https://passthepopcorn.me',
+        primaryDomain: 'passthepopcorn', 
+    },
+
     ...
 
 }
@@ -66,9 +76,9 @@ const settingsPanelTrackers = {
 <br>
 
 ### 3) Add Tracker Specific Handling
-Add a block to the `else if` chain in the `@trackerSpecificHandling` section of the code, which specifies to quiCKIE how to find all the download buttons for this particular tracker *[Alphabetical]*
+Add a block to the `else if` chain in the `@trackerSpecificHandling` section of the code, which tells quiCKIE how to find all the download buttons for this particular tracker *[Alphabetical]*
 
-Using the same unique tracker domain from *step #2*, we will add a new `else if` block to the existing chain. The simplicity of this allows for easy contributions and future maintenance, while still providing opportunities for more advanced options.
+Using the same `primaryDomain` from *step #2*, we will add a new `else if` block to the existing chain. The simplicity of this allows for easy contributions and future maintenance, while still providing opportunities for more advanced options.
 
 ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing
 
@@ -82,7 +92,7 @@ If the tracker you are adding is running on ***UNIT3D***, first try using the sp
 This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should want to use it is because the code was written to provide a more reliable\seamless experience on compatible UNIT3D trackers...
 
 ```javascript
-} else if ( trackerDomain == 'oldtoons' ) {
+} else if ( primaryDomain == 'oldtoons' ) {
     // ----------------------------------- OldToons -----------------------------------
     // Bookmarks | Browse | Details | Homepage | Playlists | Similar
 
@@ -97,7 +107,7 @@ This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoo
 <br>
 
 ```javascript
-} else if ( trackerDomain == 'passthepopcorn' ) {
+} else if ( primaryDomain == 'passthepopcorn' ) {
     // ----------------------------------- PassThepopcorn -----------------------------------
     // Film
     
@@ -141,7 +151,7 @@ Other than the required `downloadElementsSelector` line, there are *optional* pr
 ⚠️ quiCKIE is a **non-destructive** UserScript that does **not** break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
 
 ```javascript
-if ( trackerDomain == 'animebytes' ) {
+if ( primaryDomain == 'animebytes' ) {
     // ----------------------------------- AnimeBytes -----------------------------------
     // Bookmarks | Browse | Collages | Company | Series
 

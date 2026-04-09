@@ -186,12 +186,12 @@ if ( primaryDomain == 'animebytes' ) {
         // Additional class names that will be applied to each bunnyButton, useful for advanced styling
         bunnyButtonAddClasses: [], // Default = [] || Options = An array of strings 
 
-        // As a string, provide a line of valid JavaScript that will be used to find a nearby element that indicates the torrent has the status of 'seeding' (see the BroadcasTheNet\Empornium blocks for examples)
-        // The string should start with 'downloadElement' then be followed by a chain of '.closest()' and\or '.querySelector()' to locate the target element that indicates this torrent is 'seeding'
+        // A string of valid JavaScript pointing to a nearby element, relative to the downloadElement, that indicates a torrent has the status of 'seeding' (see the BroadcasTheNet\Empornium\PassThePopcorn blocks for examples)
+        // The string should start with 'downloadElement' then be followed by a chain of '.closest()' and\or '.querySelector()' methods in order to locate the target element. If the element is found the bunnyButton emoji will be changed to '🌱'
         seedingStatusSelector: null, // Default = null || Options = 'downloadElement...'
 
-        // As a string, provide a line of valid JavaScript that will be used to find a nearby element that indicates the torrent has the status of 'snatched' (see the BroadcasTheNet\Empornium blocks for examples)
-        // The string should start with 'downloadElement' then be followed by a chain of '.closest()' and\or '.querySelector()' to locate the target element that indicates this torrent is 'snatched'
+        // A string of valid JavaScript pointing to a nearby element, relative to the downloadElement, that indicates a torrent has the status of 'snatched' (see the BroadcasTheNet\Empornium\PassThePopcorn blocks for examples)
+        // The string should start with 'downloadElement' then be followed by a chain of '.closest()' and\or '.querySelector()' methods in order to locate the target element. If the element is found the bunnyButton emoji will be changed to '🍂 '
         snatchedStatusSelector: "downloadElement.closest('td').querySelector('a.snatched-torrent')", // Default = null || Options = 'downloadElement...'
 
         // A function that will be called after all the bunnyButtons have been created, useful for advanced styling or further clean-up (see the BakaBT\Empornium\MyAnonaMouse blocks for examples)

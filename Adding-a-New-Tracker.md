@@ -157,9 +157,9 @@ Other than the required `downloadElementsSelector` line, there are *optional* pr
 ```javascript
 if ( primaryDomain == 'animebytes' ) {
     // ----------------------------------- AnimeBytes -----------------------------------
-    // Bookmarks | Browse | Collages | Company | Series
+    // Bookmarks | Browse | Collages | Company | Seeding\Snatched\Leeching | Series
 
-     let trackerHandlingOptions = {
+    let trackerHandlingOptions = {
 
         // ---------- REQUIRED ----------
 
@@ -186,8 +186,16 @@ if ( primaryDomain == 'animebytes' ) {
         // Additional class names that will be applied to each bunnyButton, useful for advanced styling
         bunnyButtonAddClasses: [], // Default = [] || Options = An array of strings 
 
+        // As a string, provide a line of valid JavaScript that will be used to find a nearby element that indicates the torrent has the status of 'seeding' (see the BroadcasTheNet\Empornium blocks for examples)
+        // The string should start with 'downloadElement' then be followed by a chain of '.closest()' and\or '.querySelector()' to locate the target element that indicates this torrent is 'seeding'
+        seedingStatusSelector: null, // Default = null || Options = 'downloadElement...'
+
+        // As a string, provide a line of valid JavaScript that will be used to find a nearby element that indicates the torrent has the status of 'snatched' (see the BroadcasTheNet\Empornium blocks for examples)
+        // The string should start with 'downloadElement' then be followed by a chain of '.closest()' and\or '.querySelector()' to locate the target element that indicates this torrent is 'snatched'
+        snatchedStatusSelector: "downloadElement.closest('td').querySelector('a.snatched-torrent')", // Default = null || Options = 'downloadElement...'
+
         // A function that will be called after all the bunnyButtons have been created, useful for advanced styling or further clean-up (see the BakaBT\Empornium\MyAnonaMouse blocks for examples)
-        // The 'elements' parameter will be an object consisting of three arrays: { bunnyButtons: [], downloadElements: [], pairedElements:[] } 
+        // The 'elements' parameter will be an object consisting of three arrays: elements = { bunnyButtons: [], downloadElements: [], pairedElements:[] } 
         // ⚠️ quiCKIE is a NON-DESTRUCTIVE UserScript that does NOT break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
         afterBunnyButtonCreation: false, // Default = false || options = false | function(elements) {...}
 

@@ -210,11 +210,11 @@ if ( primaryDomain == 'animebytes' ) {
         // Only use this on pages that actually contain pagination, which can be filtered by using an if check against the URL: pageURL.match(/pageURLRegex/) ? trackerHandlingOptions.enablePaginationLooping = true : null
         enablePaginationLooping: false, // Default = false || Options = true | false
 
+        // If quiCKIE should mark already processed downloadElements with a special attribute, which will prevent them from being queried twice and ending up with duplicate bunnyButtons, useful when dealing with advanced pagination
+        downloadElementsTrackProcessed: false, // Default = false || Options = true | false
+
         // The name of the downloadElement attribute that contains the torrentURL
         downloadElementsTorrentURLAttribute: 'href', // Default = 'href' || Options = A string matching a attribute name of the download element
-
-        // If quiCKIE should mark already processed downloadElements, useful when dealing with advanced pagination
-        downloadElementsTrackProcessed: false, // Default = false || Options = true | false
 
         // If quiCKIE should ALWAYS download the .torrent file through the browser before sending it to the torrent client, useful if the torrentURL authentication doesn't actually work
         // Magnet links are ALWAYS sent directly to the torrent client, as they are not proper http links that can be downloaded through the browser

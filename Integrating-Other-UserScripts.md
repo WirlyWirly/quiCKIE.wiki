@@ -2,7 +2,7 @@
 
 If you are the author of a UserScript that adds additional `DL` (Download) links to a page that is also serviced by quiCKIE, you can easily integrate your UserScript so that your `DL` elements receive their very own and fully functioning BunnyButton🐰
 
-This will allow folks who are using both your UserScript and quiCKIE to send your download links directly to qui, with all the options a BunnyButton provides.
+This will allow folks who are using both your UserScript and quiCKIE to send your download links directly to their torrent client, with all the options a BunnyButton provides.
 
 Integration can be done in as little as a single line by adding the special dataset attribute `data-quickie_torrenturl` to your existing `DL` elements, with the value of the attribute being a valid **torrentURL** or **magnetLink**
 
@@ -25,7 +25,7 @@ For every element that is matched, the value of the `data-quickie_torrenturl` at
 
 This process will then loop every 5 seconds thereafter, just in case any new third-party elements are added to the page after the initial load, as might be the case with asynchronous pages. This loop is the reason the `data-quickie_torrenturl` attribute is removed from your `DL` element, so that it will not be repeatedly matched and acted on.
 
-This simple approach makes it easy to integrate third-party UserScripts, while at the same time being non-destructive for everyone involved.
+This simple approach makes it easy to integrate third-party UserScripts into quiCKIE, while at the same time being non-destructive for both parties.
 
 For further details on this process, search for and jump to the `@thirdPartyIntegrations` section of the quiCKIE codebase.
 
@@ -49,4 +49,6 @@ This attribute will specify what the separator between your `DL` element and the
 ### `data-quickie_forcetorrentfile`
 **Acceptable Value**: `true`
 
-Normally, quiCKIE will check every torrentURL against a regex to determine if it has authentication or is a magnet link. If the regex determines that it **does** have authentication or is a magnet link, the torrentURL will be sent directly to qui. If it is determined that the torrentURL does **not** pass this check, quiCKIE will download the `.torrent` file through the browser and **then** forward the file itself to qui. Setting this optional attribute to `true` allows you to override that behavior so that the `.torrent` file is **always** downloaded through the browser and then forwarded to qui, regardless of whether or not the torrentURL has authentication. This is useful if for whatever reason the authentication in your torrentURL does not work, as I've seen be the case on a couple trackers.
+Normally, quiCKIE will check every torrentURL against a regex to determine if it the url has authentication or is a magnet link. If the torrentURL passes this regex check, then the torrentURL will be sent directly to the users torrent client. If it is determined that the torrentURL does **not** have authentication, quiCKIE will download the `.torrent` file through the browser and **then** forward the `.torrent` file itself to the client.
+
+Setting this optional attribute to `true` allows you to override that behavior so that the `.torrent` file is **always** downloaded through the browser and then forwarded to the client, regardless of whether or not the torrentURL has authentication. This is useful if for whatever reason the authentication in your torrentURL does not work, as I've seen be the case on a couple trackers.

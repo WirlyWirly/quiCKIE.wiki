@@ -38,9 +38,17 @@ For further details on this process, search for and jump to the `@thirdPartyInte
 Only the `data-quickie_torrenturl` attribute is required for quiCKIE integration. However, there are some **optional** attributes you may include in your `DL` element that quiCKIE will check for and act on...
 
 ### `data-quickie_tracker`
-**Acceptable Value**: *A Tracker Name as listed in the quiCKIE settings panel*
+**Acceptable Value**: *A Tracker Name as listed in the quiCKIE settings panel **OR** the `primaryDomain` of the trackers website*
 
-Including this attribute will allow users that have enabled `On + 🌎` to use the BunnyButton settings of the specified tracker. This is useful if your `DL` elements link to a tracker other than the one being browsed from. If this attribute is not included, the BunnyButtons for your `DL` elements will use the same settings as the other BunnyButtons on the page.
+Including this attribute will allow users that have enabled `On + 🌎` to use the BunnyButton settings of the specified tracker. This is useful if your `DL` elements link to a tracker other than the one being browsed from. If this attribute is not included or is for a tracker not yet supported by quiCKIE, the BunnyButton for your `DL` elements will use the same settings as the default BunnyButtons on the page.
+
+Here are examples of identifying the `primaryDomain` of a trackers website. This can be used to identify a tracker that does not yet have quiCKIE support, but will in the future become a valid match if\when that tracker is added to quiCKIE...
+
+```
+  https://broadcasthe.net/ --> broadcasthe
+  https://www.myanonamouse.net/ --> myanonamouse
+  https://sukebei.nyaa.si/ --> nyaa
+```
 
 ---
 

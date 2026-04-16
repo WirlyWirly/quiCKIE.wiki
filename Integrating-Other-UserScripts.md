@@ -1,6 +1,6 @@
 # Integrating Third-Party UserScripts
 
-If you are the author of a UserScript that adds additional `DL` (Download) links to a page that is also serviced by quiCKIE, you can easily integrate your UserScript so that your `DL` elements receive their very own and fully functioning BunnyButton🐰
+If you are the author of a UserScript that creates torrent `DL` (Download) buttons on a page that is also serviced by quiCKIE, you can very easily add quiCKIE integration so that your `DL` elements receive their very own and fully functioning BunnyButton 🐰
 
 This will allow folks who are using both your UserScript and quiCKIE to send your download links directly to their torrent client, with all the options a BunnyButton provides.
 
@@ -12,7 +12,7 @@ let torrentURL = 'https://passthepopcorn.me/torrents.php?action=download&id=1234
 yourElement.addAttribute('data-quickie_torrenturl', torrentURL)
 ```
 
-That's it! With that one line, quiCKIE will find and generate a BunnyButton for each of your `DL` elements! 
+That's it! With just that one attribute, quiCKIE users who have enabled the '🤝' option for that tracker will begin seeing BunnyButtons alongside each of your `DL` elements!
 
 Keep in mind that after quiCKIE generates the BunnyButton, the special `data-quickie_torrenturl` attribute will be **removed** from your `DL` element, so don't expect that attribute to be around for other tasks.
 

@@ -91,9 +91,13 @@ Using the same `primaryDomain` from *step #2*, we will add a new `else if` block
 <details>
 <summary>Click here if you are adding a UNIT3D Tracker</summary>
 
-If the tracker you are adding is running on ***UNIT3D***, first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
+If the tracker you are adding is a [**UNIT3D**](https://github.com/HDInnovations/UNIT3D) based tracker, you should first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
-This special `unit3dTrackerHandler()` function is based on the layout of `Oldtoons`, so isn't guaranteed to work on **all** UNIT3D trackers. However, the reason you should want to use it is because the code was written to provide a more reliable\seamless experience on compatible UNIT3D trackers...
+This special `unit3dTrackerHandler()` function was written based on the HTML layout of `Oldtoons`, so it isn't guaranteed to work on **all** UNIT3D based trackers. That said, as all UNIT3D based trackers share a similar if not identical HTML layout, so this function is quite reliable and will more than likely work as intended on UNIT3D sites other than just `Oldtoons`.
+
+For the UNIT3D trackers that this function **does** work on, it will provide a much more reliable\seamless experience than you can achieve from using the universal `quickieTrackerhandler()` function.
+
+ℹ️ The primary purpose of this special function is because both the **homepage** and **search page** on UNIT3D trackers use **pagination**, which requires a more advanced understanding of JavaScript in order to properly implement into UserScripts. This function aims to remove that barrier and allow folk to easily add a UNIT3D tracker, without needing to know about pagination and how to implement [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also handles some sweet BunnyButton styling and Emojiography 😘
 
 ```javascript
 } else if ( primaryDomain == 'oldtoons' ) {
@@ -227,9 +231,6 @@ if ( primaryDomain == 'animebytes' ) {
 
         // If quiCKIE should repeatedly check for new download elements, which works as a simple approach for handling pagination
         enablePaginationLooping: false, // Default = false || Options = true | false
-
-        // If quiCKIE should mark already processed downloadElements with a special attribute, which will prevent them from being queried twice and ending up with duplicate bunnyButtons, useful when configuring MutationObservers for advanced pagination
-        downloadElementsTrackProcessed: false, // Default = false || Options = true | false
 
 
         // - - - - - - - - - OTHER - - - - - - - - -

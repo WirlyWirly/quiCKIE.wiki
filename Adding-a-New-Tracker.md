@@ -93,11 +93,11 @@ Using the same `primaryDomain` from *step #2*, we will add a new `else if` block
 
 If the tracker you are adding is a [**UNIT3D**](https://github.com/HDInnovations/UNIT3D) based tracker, you should first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
 
-This special `unit3dTrackerHandler()` function was written based on the HTML layout of `Oldtoons`, so it isn't guaranteed to work on **all** UNIT3D based trackers. That said, as all UNIT3D based trackers share a similar if not identical HTML layout, so this function is quite reliable and will more than likely work as intended on UNIT3D sites other than just `Oldtoons`.
+This special `unit3dTrackerHandler()` function was written based on the HTML layout of `Oldtoons`, so it isn't guaranteed to work on **all** UNIT3D based trackers. That said, as all UNIT3D based trackers share a similar if not identical HTML layout, I'm confident in saying that this function is quite reliable and will more than likely work as intended on UNIT3D sites other than just `Oldtoons`.
 
 For the UNIT3D trackers that this function **does** work on, it will provide a much more reliable\seamless experience than you can achieve from using the universal `quickieTrackerhandler()` function.
 
-ℹ️ The primary purpose of this special function is because both the **homepage** and **search page** on UNIT3D trackers use **pagination**, which requires a more advanced understanding of JavaScript in order to properly implement into UserScripts. This function aims to remove that barrier and allow folk to easily add a UNIT3D tracker, without needing to know about pagination and how to implement [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also handles some sweet BunnyButton styling and Emojiography 😘
+ℹ️ Under the hood, this function is *very* similar to the `quickieTrackerHandler()` function. However, the primary reason to have a dedicated UNIT3D function is because both the **homepage** and **search page** on UNIT3D trackers use **pagination**, which requires a more advanced understanding of JavaScript in order to properly support using just the `quickieTrackerHandler()` function. Therefore, this function aims to remove that barrier and allow folk to easily add a UNIT3D tracker, without needing to know about pagination and how to implement [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also implements additional BunnyButton styling and Emojiography, so that it not only works well but looks good doing it 😘
 
 ```javascript
 } else if ( primaryDomain == 'oldtoons' ) {

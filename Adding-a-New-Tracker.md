@@ -25,7 +25,7 @@ Here is a working example of how one would add **PassThePopcorn** to quiCKIE, th
 
 <br>
 
-## 1) Add the relevant `@match` lines
+## 1) Add the Relevant `@match` Lines
 > Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*.
 
 ```javascript

@@ -1,13 +1,13 @@
 # Why a Guide?
-While I don't belong to *every* tracker out there, I would like to extend this UserScript to as many of them as possible.
+quiCKIE aims to be flexible enough to support as many trackers as possible.
 
-In that effort, I have written the script itself and this guide in such a way as to allow anyone to have a shot at contributing new trackers, even those who know nothing about programming.
+In that effort, this guide and the UserScript itself have been written in such a way as to allow anyone to contribute a new tracker, even those who know nothing about programming. If you know how to copy-paste, then you're qualified to add or maintain a tracker 👍
 
-If you know how to copy-paste, you're qualified to add or maintain a tracker 👍
+If during this process you run into something unexpected and need help, start a [discussion](https://github.com/WirlyWirly/quiCKIE/discussions/new/choose). Be aware that private trackers are behind closed doors, so without access to the site itself, the amount of support you can receive is limited.
 
 <br>
 
-# The 3 Steps
+# The 3 Steps to Adding a New Tracker
 
 1) Add the relevant `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
@@ -25,94 +25,64 @@ Here is a working example of how one would add **PassThePopcorn** to quiCKIE, th
 
 <br>
 
-### 1) Add the relevant `@match` lines
-Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*.
-
-The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include a `@match` for each of those URL's.
-
-⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources and will display confusing console errors. Take the time to find the URLs for which quiCKIE is actually relevant.
-
-ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey, so to maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary.
-
-ℹ️ For more advanced URL matching, you may instead use `@include`, which has [regex](https://violentmonkey.github.io/api/matching/#include--exclude) support. See the `@include` line of `iptorrents` for an example.
+## 1) Add the relevant `@match` lines
+> Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*.
 
 ```javascript
 // @match   https://passthepopcorn.me/torrents.php?id=*
 ```
 
+The script will only run when you are on a page that matches one of these URL's, so if the site has download buttons on various pages, you'll want to include a `@match` for each of those URL's.
+
+⚠️ Do **NOT** blanket the entire website with a catch-all match such as `https://passthepopcorn.me*`. This is a waste of resources, will display confusing console errors, increases the chances of vulnerabilities, and is just lazy practice. Take the time to find the URLs for which quiCKIE is **actually** relevant.
+
+ℹ️ Tampermonkey and Greasemonkey do not support as many `*` wildcards as ViolentMonkey, so to maintain cross-compatibility between managers, try to only use the wildcards at the tail-end of the URL unless otherwise necessary.
+
+ℹ️ For more advanced URL matching, you may instead use `@include`, which has [regex](https://violentmonkey.github.io/api/matching/#include--exclude) support. See the `@include` line of `iptorrents` for an example.
+
+
 <br>
 
-### 2) Add the Tracker to the Settings Panel
-Using the unique part of the site domain, add the tracker as an entry in the settings panel *[Alphabetical]*
-
-Here is the `@quickieSettingsPanelTrackers` section of the script for placement and examples. By simply adding a new entry for the tracker, quiCKIE will include it in the settings panel.
-
-**Optional**: If the tracker has more than one domain that it can be accessed from, you may also include the `otherDomains` property, which should consist of an array (list) of different domain names. This will make it so that these domains all share the same tracker settings.
-
-ℹ️ The *primaryDomain*, which should be unique among all trackers, will be used again in *step #3* and throughout the script
+## 2) Add the Tracker to the Settings Panel
+> Add a block to the `@settingsPanelTrackers` section of the code, which will add the tracker as an entry in the quiCKIE settings panel *[Alphabetical]*
 
 ```javascript
-const settingsPanelTrackers = {
-    // Keep this list alphabetical, as each tracker here will appear as a row in the quiCKIE settings panel
-    
-    // Each tracker requires 3 things; A TitleCase name, the URL of the homepage, and the primaryDomain of the tracker
-    
-    // Here are examples of identify the domain of a tracker...
-    //  https://broadcasthe.net/ --> broadcasthe
-    //  https://www.myanonamouse.net/ --> myanonamouse
-    //  https://sukebei.nyaa.si/ --> nyaa
-
-    // If the tracker has more than one domain that it can be accessed from, you may also include the `otherDomains` property, which should consist of an array (list) of different domain names. This will make it so that these domains all share the same tracker settings.
-    // otherDomains: ['domain1', 'domain2', 'domain3'],
-
+// @settingsPanelTrackers
+// Each entry below will be appear as a tracker row in the quiCKIE settings panel
+const settingsPanelTrackers = [
     ...
+
     {
-        trackerName: 'PassThePopcorn',
+        trackerName: 'PassThePopcorn', // @yourUsername
         homepageURL: 'https://passthepopcorn.me',
         primaryDomain: 'passthepopcorn', 
     },
 
     ...
 
-}
+]
 ```
 
-<br>
+By simply adding a new block for the tracker, quiCKIE will include it in the settings panel. Each entry requires 3 things; A TitleCase `trackerName`, the `homepageURL`, and the `primaryDomain` of the tracker. Keep these entries alphabetical, as this is the order they will be listed in the quiCKIE settings panel.
 
-### 3) Add Tracker Specific Handling
-Add a block to the `else if` chain in the `@trackerSpecificHandling` section of the code, which tells quiCKIE how to find all the download buttons for this particular tracker *[Alphabetical]*
+ℹ️ The `primaryDomain` should be unique among **all** trackers, as it will be used again in *step #3* and is vital throughout the quiCKIE process. Here are examples of identifying the `primaryDomain` of a tracker...
+```
+https://broadcasthe.net/ --> broadcasthe
+https://www.myanonamouse.net/ --> myanonamouse
+https://sukebei.nyaa.si/ --> nyaa
+```
 
-Using the same `primaryDomain` from *step #2*, we will add a new `else if` block to the existing chain. The simplicity of this allows for easy contributions and future maintenance, while still providing opportunities for more advanced options.
 
-ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing
-
-#### UNIT3D Tracker Handling
-
-<details>
-<summary>Click here if you are adding a UNIT3D Tracker</summary>
-
-If the tracker you are adding is a [**UNIT3D**](https://github.com/HDInnovations/UNIT3D) based tracker, you should first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
-
-This special `unit3dTrackerHandler()` function was written based on the HTML layout of `Oldtoons`, so it isn't guaranteed to work on **all** UNIT3D based trackers. That said, as all UNIT3D based trackers share a similar if not identical HTML layout, I'm confident in saying that this function is quite reliable and will more than likely work as intended on UNIT3D sites other than just `Oldtoons`.
-
-For the UNIT3D trackers that this function **does** work on, it will provide a much more reliable and seamless experience than you can easily achieve from using just the universal `quickieTrackerhandler()` function.
-
-ℹ️ Under the hood, this function is *very* similar to the `quickieTrackerHandler()` function. However, the primary reason to have a dedicated UNIT3D function is because both the **homepage** and **search page** on UNIT3D trackers use **pagination**, which requires a more advanced understanding of JavaScript in order to properly support using just the `quickieTrackerHandler()` function. Therefore, this function aims to remove that barrier and allow folk to easily add a UNIT3D tracker, without needing to know about pagination and how to implement [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also implements BunnyButton styling and Emojiography, so that everything not only works well but also looks good while doing it 😘
-
+ℹ️ If the tracker has more than one domain that it can be accessed from (common for public trackers), you may also include the `otherDomains` property, which should consist of an array of different domains. This will make it so that these domains all share the same tracker settings from within the quiCKIE settings panel
 ```javascript
-} else if ( primaryDomain == 'oldtoons' ) {
-    // ----------------------------------- OldToons -----------------------------------
-    // Bookmarks | Browse | Details | Homepage | Playlists | Similar
-
-    unit3dTrackerHandler('a[href^="https://oldtoons.world/torrents/download/"]')
-
-} 
+        otherDomains: ['domain1', 'domain2', 'domain3']
 ```
 
-***
-</details>
 
 <br>
+
+## 3) Add Tracker Specific Handling
+> Add a block to the `else if` chain in the `@trackerSpecificHandling` section of the code, which tells quiCKIE how to find all the download buttons for this particular tracker *[Alphabetical]*
 
 ```javascript
 } else if ( primaryDomain == 'passthepopcorn' ) {
@@ -128,35 +98,68 @@ For the UNIT3D trackers that this function **does** work on, it will provide a m
 }
 ```
 
-If you know some basic JavaScript, this `if` block is pretty self-explanatory and you can probably figure it out from here. If not, let me explain...
- 
-The only thing you **must** edit is the [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors) that will be used to find all the download buttons at once...
+Using the same `primaryDomain` from *step #2*, we will add a new `else if` block to the existing chain. The simplicity of this allows for easy contributions and future maintenance, while still providing opportunities for more advanced options.
+
+### UNIT3D Tracker Handling
+
+<details>
+<summary>Click here if you are adding a UNIT3D Tracker</summary>
+
+If the tracker you are adding is a [**UNIT3D**](https://github.com/HDInnovations/UNIT3D) based tracker, you should first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
+
+```javascript
+} else if ( primaryDomain == 'oldtoons' ) {
+    // ----------------------------------- OldToons -----------------------------------
+    // Bookmarks | Browse | Details | Homepage | Playlists | Similar
+
+    unit3dTrackerHandler('a[href^="https://oldtoons.world/torrents/download/"]')
+
+} 
+```
+
+This special `unit3dTrackerHandler()` function was written based on the HTML layout of `OldToons`, so it isn't guaranteed to work on **all** UNIT3D based trackers. That said, since all UNIT3D based trackers share a similar if not identical HTML layout, I'm confident in saying that this function is quite reliable and will more than likely work as intended on most UNIT3D trackers.
+
+If this function **does** work with the UNIT3D tracker you are adding, it will provide a much more reliable and seamless experience than you can easily achieve using the universal `quickieTrackerhandler()` function.
+
+ℹ️ Under the hood, this function is *very* similar to the `quickieTrackerHandler()` function. The main reason to have a dedicated UNIT3D tracker handler is because all UNIT3D sites use **pagination**, which requires a more advanced understanding of JavaScript in order to support using [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also takes care of BunnyButton styling and Emojiography, so that everything not only works but looks good too 😘
+
+***
+</details>
+<br>
+
+ℹ️ Be sure to include the comment header for this tracker, which is useful for both navigating the code and for future contributors\maintainers to know what pages are supported\missing.<br>
+
+If you know some basic JavaScript, this `else if` block is pretty self-explanatory and you can probably figure it out from here. If not, let me explain...
+
+The key component here is the [*CSS selector*](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors#substring_matching_selectors) that will be used to find all the download buttons...
 ```javascript
     downloadElementsSelector: 'a[href^="torrents.php?action=download&id="]',
 ```
 
 To determine this CSS selector, first inspect the site's HTML to get an idea of how each download button is structured. In this `PassThePopcorn` example, upon inspecting the site's HTML, we see that all the download buttons look like this...
 
-  ```html
+```html
 <a href="torrents.php?action=download&id=123&authkey=abc123&torrent_pass=abc123" title="Download">DL</a>
 ```
   
-Now that we know how they all look, we need to identify a pattern that is **unique** to the download buttons. In this case, the pattern I see is that the download buttons are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
+Now that we know how they all look, we need to identify a **pattern** that is **unique** to the download buttons. In this case, the pattern I see is that the download buttons are all `a` elements who's `href=` attribute starts with `torrents.php?action=download&id=`.
 
 Therefore, the *CSS selector* I will be using to find all these download buttons will be `'a[href^="torrents.php?action=download&id="]'`, which can be read as...
 >All `a` elements that have an `href` attribute whose value **starts** with `torrents.php?action=download&id=`
 
-Once you have determined a valid CSS selector that will **only** match the download buttons, you should then start seeing BunnyButtons. The last thing you should do is test the BunnyButtons on each `@match` url from *step #1* to make sure they're working and don't look too janky.
+Once you have determined a valid CSS selector that will **only** match the download buttons, you should start seeing working BunnyButtons. The last thing you should do is check each `@match` url from *step #1* to make sure the BunnyButtons are working and don't look too janky.
 
 <br>
 
-# Optional `trackerHandlingOptions`
+# Other Tracker Handling Options
 
-Other than the required `downloadElementsSelector` line, there are *optional* properties you may include in the `trackerHandlingOptions` to make your BunnyButtons either look better or for troubleshooting. I have listed and explained their usage in the `AnimeBytes` block.
+Besides the required `downloadElementsSelector` line from *Step #3*, there are *optional* properties you may include in the `trackerHandlingOptions` to make your BunnyButtons either work or look better. I have listed and explained their usage in the `AnimeBytes` block of the `@trackerSpecificHandling` section.
 
 ⚠️ quiCKIE is a **non-destructive** UserScript that does **not** break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
 
 ```javascript
+// @trackerSpecificHandling
+// Because the primaryDomain is unique for each quiCKIE supported tracker, we can use it to determine what tracker this is and how to proceed from there
 if ( primaryDomain == 'animebytes' ) {
     // ----------------------------------- AnimeBytes -----------------------------------
     // Bookmarks | Browse | Collages | Company | Seeding\Snatched\Leeching | Series
@@ -260,13 +263,13 @@ if ( primaryDomain == 'animebytes' ) {
 <br>
 
 # Contributing Your Code
-If your new tracker is working, you have tested it on all the `@match` urls, and it doesn't look too janky, you may submit a **pull request** so that your code can be merged into quiCKIE, that way everyone benefits and your edits don't get deleted whenever the script updates. As you have just seen, quiCKIE uses the absolute minimum in terms of site-specific code (Just that one CSS Selector), so each tracker we add should be quite stable for the long-term 👍
+If your new tracker is working, you have tested the BunnyButtons on all the `@match` urls, and it doesn't look too janky, you may submit a **pull request** so that your code can be merged into quiCKIE, that way the whole community benefits from your changes and they don't get deleted whenever the script updates. As you have just seen, quiCKIE aims to use the absolute minimum when it comes to site specific code, so each tracker we add should be quite stable going forward 👍
 
 ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it...
+**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it 😁...
 
-ℹ️ Clean code comes from writing it so that the **next** person can quickly read and understand what's going on. Using short and obscure names and squishing lines together makes it harder for others to interpret and therefore contribute\maintain, which will affect the longevity\stability of a program.
+ℹ️ Writing clean and readable code starts with being considerate of the **next** person that will be looking at the code and trying to understand it. Using short\obscure names that only you understand or squishing lines together makes it more difficult for others to comprehend, which doesn't promote new contributions.
 
 ---
 

@@ -267,9 +267,9 @@ If your new tracker is working, you have tested the BunnyButtons on all the `@ma
 
 ⚠️ **Keep your code clean and follow the existing formatting** ⚠️
 
-**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it 😁...
+**I am not accepting forums based submissions**, except for reputable and well-known trackers at my own discretion... or when I feel like it 😁
 
-ℹ️ Writing clean and readable code starts with being considerate of the **next** person that will be looking at the code and trying to understand it. Using short\obscure names that only you understand or squishing lines together makes it more difficult for others to comprehend, which doesn't promote new contributions.
+ℹ️ Writing clean and readable code starts with considering that someone **else** will be looking at the code and trying to follow along. Using short\obscure names that only you understand or squishing lines together makes it more difficult for others to comprehend, which can be frustrating and doesn't promote new contributions. When in doubt, prefer human readability over a few saved bytes.
 
 ---
 

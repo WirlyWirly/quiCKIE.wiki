@@ -29,6 +29,7 @@ Here is a working example of how one would add **PassThePopcorn** to quiCKIE, th
 > Near the top of the script, add all the relevant `@match` lines for the new site *[Alphabetical]*.
 
 ```javascript
+//          PassThePopcorn
 // @match   https://passthepopcorn.me/torrents.php?id=*
 ```
 

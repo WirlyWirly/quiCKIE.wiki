@@ -106,21 +106,28 @@ Using the same `primaryDomain` from *step #2*, we will add a new `else if` block
 <details>
 <summary>Click here if you are adding a UNIT3D Tracker</summary>
 
-If the tracker you are adding is a [**UNIT3D**](https://github.com/HDInnovations/UNIT3D) based tracker, you should first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block.
+If the tracker you are adding is a [**UNIT3D**](https://github.com/HDInnovations/UNIT3D) based tracker, you should first try using the special `unit3dTrackerHandler()` function, as demonstrated in the `Oldtoons` block...
 
 ```javascript
 } else if ( primaryDomain == 'oldtoons' ) {
     // ----------------------------------- OldToons -----------------------------------
-    // Bookmarks | Browse | Details | Homepage | Playlists | Similar
+    // Browse | Details | Homepage | Playlists | Similar
 
-    unit3dTrackerHandler('a[href^="https://oldtoons.world/torrents/download/"]')
+    let trackerHandlingOptions = {
+        downloadElementsSelector: 'a[href^="https://oldtoons.world/torrents/download/"]',
+    }
 
-} 
+    unit3dTrackerHandler(trackerHandlingOptions)
+
+}
+
 ```
 
 This special `unit3dTrackerHandler()` function was written based on the HTML layout of `OldToons`, so it isn't guaranteed to work on **all** UNIT3D based trackers. That said, since all UNIT3D based trackers share a similar if not identical HTML layout, I'm confident in saying that this function is quite reliable and will more than likely work as intended on most UNIT3D trackers.
 
 If this function **does** work with the UNIT3D tracker you are adding, it will provide a much more reliable and seamless experience than you can easily achieve using the universal `quickieTrackerhandler()` function.
+
+ℹ️ Besides the required `downloadElementsSelector`, there are other **optional** properties that can be specified in the `trackerHandlingOptions`, they have been listed and explained in the `OldToons` block
 
 ℹ️ Under the hood, this function is *very* similar to the `quickieTrackerHandler()` function. The main reason to have a dedicated UNIT3D tracker handler is because all UNIT3D sites use **pagination**, which requires a more advanced understanding of JavaScript in order to support using [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also takes care of BunnyButton styling and Emojiography, so that everything not only works but looks good too 😘
 

@@ -127,7 +127,7 @@ This special `unit3dTrackerHandler()` function was written based on the HTML lay
 
 If this function **does** work with the UNIT3D tracker you are adding, it will provide a much more reliable and seamless experience than you can easily achieve using the universal `quickieTrackerhandler()` function.
 
-ℹ️ Besides the required `downloadElementsSelector`, there are other **optional** properties that can be specified in the `trackerHandlingOptions`, they have been listed and explained in the `OldToons` block
+ℹ️ Besides the required `downloadElementsSelector`, there are **optional** properties that can be included in the `trackerHandlingOptions`, they have been listed and explained in the `OldToons` block of the script
 
 ℹ️ Under the hood, this function is *very* similar to the `quickieTrackerHandler()` function. The main reason to have a dedicated UNIT3D tracker handler is because all UNIT3D sites use **pagination**, which requires a more advanced understanding of JavaScript in order to support using [`MutationObservers`](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)... It also takes care of BunnyButton styling and Emojiography, so that everything not only works but looks good too 😘
 

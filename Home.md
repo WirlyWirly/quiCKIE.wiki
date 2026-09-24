@@ -1,7 +1,14 @@
-Welcome to the quiCKIE wiki! 🐰
+<div align="center">
 
-# Contents
+  # **🐰 quiCKIE 🐰**
+</div>
 
-[Adding a New Tracker to quiCKIE](https://github.com/WirlyWirly/quiCKIE/wiki/Adding-a-New-Tracker)
+<div align="center">
+  <img src="https://raw.githubusercontent.com/WirlyWirly/quiCKIE/main/.github/assets/quickiev0.1.webp?raw=true" alt="quickie" width="40%" />
+</div>
 
-[Integrating Other UserScripts to Work with quiCKIE](https://github.com/WirlyWirly/quiCKIE/wiki/Integrating-Other-UserScripts)
+# Guides
+[Adding a New Tracker](https://github.com/WirlyWirly/quiCKIE/wiki/Adding-a-New-Tracker)
+
+[Integrating Third-Party UserScripts](https://github.com/WirlyWirly/quiCKIE/wiki/Integrating-Other-UserScripts)
+

@@ -1,8 +1,9 @@
 # Why Integrate?
-
 If you are the author of a UserScript that creates torrent `DL` (Download) buttons on a page that is also serviced by quiCKIE, you can very easily add quiCKIE integration so that your `DL` elements receive their very own and fully functioning BunnyButton 🐰
 
 This will allow folks who are using both your UserScript and quiCKIE to send your download links directly to their torrent client, with all the options a BunnyButton provides.
+
+<br>
 
 # How To
 Integration can be done in as little as a single line by adding the special dataset attribute `data-quickie_torrenturl` to your existing `DL` elements, with the value of the attribute being a valid **torrentURL** or **magnetLink**
@@ -20,14 +21,14 @@ Keep in mind that after quiCKIE generates the BunnyButton, the special `data-qui
 <br>
 
 # How it works
-To avoid race issues between UserScripts when the page is first loaded, quiCKIE will wait a bit to allow all UserScripts to finish their work. After that brief delay, quiCKIE will query the document for all elements containing the special `data-quickie_torrenturl` attribute...
+To avoid race issues between UserScripts when the page is first loaded, quiCKIE will apply a brief delay to third-party scans, so that all UserScripts can finish their work. After that brief delay, quiCKIE will query the document for all elements containing the special `data-quickie_torrenturl` attribute...
 
 ```javascript
 let allThirdPartyDownloadElements = document.querySelectorAll('[data-quickie_torrenturl]')
 ```
 For every element that is matched, the value of the `data-quickie_torrenturl` attribute will be used to generate a working BunnyButton, which will then be placed alongside your `DL` element.
 
-This process will then loop every 5 seconds thereafter, just in case any new third-party elements are added to the page after the initial load, as might be the case when dealing with pagination. This loop is the reason the `data-quickie_torrenturl` attribute is removed from your `DL` element, so that it will not be repeatedly matched and acted on.
+This process will then loop every **5** seconds thereafter, just in case any new third-party elements are added to the page after the initial load, as might be the case when dealing with pagination. This loop is the reason the `data-quickie_torrenturl` attribute is removed from your `DL` element, so that it will not be repeatedly matched and acted on.
 
 This simple approach makes it easy to integrate third-party UserScripts into quiCKIE, while at the same time being non-destructive for both parties.
 

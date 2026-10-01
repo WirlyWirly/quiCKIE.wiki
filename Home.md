@@ -15,7 +15,7 @@
 <br>
 
 # Resources
-[qui API](https://getqui.com/docs/api/overview/) @ `http://localhost:8080/api/docs#/Torrents/post_api_instances__instanceID__torrents`
+[qui API](https://getqui.com/docs/api/overview/) @ `http://localhost:7476/api/docs#/Torrents/post_api_instances__instanceID__torrents`
 
 [qBitTorrent API](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)#add-new-torrent)
 

@@ -12,3 +12,11 @@
 
 [Integrating Third-Party UserScripts](https://github.com/WirlyWirly/quiCKIE/wiki/Integrating-Third%E2%80%90Party-UserScripts)
 
+<br>
+
+# Resources
+[qui API](https://getqui.com/docs/api/overview/) @ `http://localhost:8080/api/docs#/Torrents/post_api_instances__instanceID__torrents`
+
+[qBitTorrent API](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)#add-new-torrent)
+
+[quiCKIE v1.49.8](https://github.com/WirlyWirly/quiCKIE/blob/1f009df10c023c391f6132111768c75e5a28c845/quiCKIE.user.js)

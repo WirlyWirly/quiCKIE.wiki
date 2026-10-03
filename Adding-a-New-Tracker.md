@@ -12,7 +12,7 @@ If during this process you run into something unexpected and need help, start a 
 1) Add the relevant `@match` lines to the script so that quiCKIE will activate on the new site *[Alphabetical]*
 
 2) Add the tracker to the settings panel *[Alphabetical]*
-    * Search for the `@quickieSettingsPanelTrackers` section for examples and placement
+    * Search for the `@settingsPanelTrackers` section for examples and placement
 
 3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
     * Search for the `@trackerSpecificHandling` section for examples and placement

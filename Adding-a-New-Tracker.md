@@ -66,8 +66,9 @@ const settingsPanelTrackers = [
 
 By simply adding a new block for the tracker, quiCKIE will include it in the settings panel. Each entry requires 3 things; A TitleCase `trackerName`, the `homepageURL`, and the `primaryDomain` of the tracker. Keep these entries alphabetical, as this is the order they will be listed in the quiCKIE settings panel.
 
-ℹ️ The `primaryDomain` should be unique among **all** trackers, as it will be used again in *step #3* and is vital throughout the quiCKIE process. Here are examples of identifying the `primaryDomain` of a tracker...
+ℹ️ The `primaryDomain` is extracted from the `homepageURL` of a tracker and it should be unique among **all** registered trackers. It will be used again in *step #3* and is vital throughout the quiCKIE process. Here are examples of identifying the `primaryDomain` of a tracker...
 ```
+https://passthepopcorn.me/ --> passthepopcorn
 https://broadcasthe.net/ --> broadcasthe
 https://www.myanonamouse.net/ --> myanonamouse
 https://sukebei.nyaa.si/ --> nyaa

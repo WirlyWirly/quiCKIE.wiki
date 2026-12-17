@@ -16,7 +16,7 @@ If during this process you run into something unexpected and need help, start a 
 
 3) Add tracker specific handling for the torrent page(s) of the new tracker *[Alphabetical]*
     * Search for the `@trackerSpecificHandling` section for examples and placement
-    * If you are adding a **UNIT3D** tracker, be sure to use the special `unit3dTrackerHandler()` as demonstrated below
+    * If you are adding a **UNIT3D** tracker, be sure to first trye the special `unit3dTrackerHandler()` as demonstrated below
 
 <br>
 
@@ -163,11 +163,13 @@ Once you have determined a valid CSS selector that will **only** match the downl
 
 Besides the required `downloadElementsSelector` line from *Step #3*, there are *optional* properties you may include in the `trackerHandlingOptions` to make your BunnyButtons either work or look better. I have listed and explained their usage in the `AnimeBytes` block of the `@trackerSpecificHandling` section.
 
+For the optional properties available to UNIT3D trackers, see the `OldToons` block
+
 ⚠️ quiCKIE is a **non-destructive** UserScript that does **not** break or destroy the default site elements. This ensures quiCKIE is friendly\compatible with other UserScripts. Always adhere to this principle by only manipulating the bunnyButtons created by quiCKIE itself
 
 ```javascript
 // @trackerSpecificHandling
-// Because the primaryDomain is unique for each quiCKIE supported tracker, we can use it to determine what tracker this is and how to proceed from there
+// Using the unique primaryDomain of a registered tracker in the settingsPanelTrackers[] array, define the site-specific options necessary to create BunnyButtons
 if ( primaryDomain == 'animebytes' ) {
     // ----------------------------------- AnimeBytes -----------------------------------
     // Bookmarks | Browse | Collages | Company | Seeding\Snatched\Leeching | Series
@@ -188,7 +190,7 @@ if ( primaryDomain == 'animebytes' ) {
         // - - - - - - - - - PRESENTATION - - - - - - - - -
         // Options to assist with the visual presentation\styling of bunnyButtons
 
-        // The text that will be displayed by EVERY bunnyButton, useful for removing the surrounding whitespace included with the default setting, or when performing advanced styling
+        // The text that will be displayed by EVERY bunnyButton, useful for removing the surrounding whitespace included with the default setting or when performing advanced styling
         bunnyButtonText: ' 🐰 ', // Default = ' 🐰 ' || Options = Any string
 
         // The font-size of EVERY bunnyButton, useful for re-sizing them to better fit the page
@@ -197,8 +199,17 @@ if ( primaryDomain == 'animebytes' ) {
         // Additional CSS style properties that will be applied to EVERY bunnyButton, useful for advanced styling (see the BakabT\HDBits\MyAnonaMouse\Nyaa blocks for examples)
         bunnyButtonAddStyles: '', // Default = '' || Options = A string containing css style properties
 
-        // Additional class names that will be applied to EVERY bunnyButton, useful for advanced styling
-        bunnyButtonAddClasses: [], // Default = [] || Options = An array of strings
+        // Additional class names that will be applied to EVERY bunnyButton, useful for advanced styling (to match the CSS used by the site)
+        bunnyButtonAddClasses: [], // Default = [] || Options = An array of strings, each of which will be applied as a class to the bunnyButton
+
+        // Clone all the class names of a downloadElement onto its corresponding bunnyButton, useful for advanced styling (such as when the site is using TailwindCSS)
+        bunnyButtonCloneClasses: false, // Default = false || Options = true | false
+
+        // Style properties that will be removed from EVERY bunnyButton, useful for advanced styling (search @defaultBunnyButtonStyles to see the default style properties that will be applied to a bunnyButton)
+        bunnyButtonRemoveStyles: [], // Default = [] || Options = An array of strings, each of which is the name of a style property that will be removed from the bunnyButton
+
+        // Class names that will be removed from EVERY bunnyButton, useful for advanced styling (such as when needing to remove some of the cloned classes)
+        bunnyButtonRemoveClasses: [], // Default = [] || Options = An array of strings, each of which is a class name that will be removed from the bunnyButton
 
         // If EVERY bunnyButton should be placed alongside its respective downloadElement.parentElement, which may result in the bunnyButton appearing on the same row as the downloadElement
         bunnyButtonParentPlacement: false, // Default = false || Options = true | false
@@ -216,12 +227,13 @@ if ( primaryDomain == 'animebytes' ) {
 
 
         // - - - - - - - - - EMOJIOGRAPHY - - - - - - - - -
-        // Options that allow you to add "Emojiography" support to a tracker by providing a string representing a JavaScript comparison. If that check completes successfully and is 'true', it indicates a torrent is seeding\snatched\freeleech and as a result will have its bunnyButton emoji updated to reflect this
+        // Options that allow you to add "Emojiography" support to a tracker. This is done by providing a JavaScript conditional that will search for a certain element on the page. If that element is found it indicates the torrent has the status of seeding\snatched\featured\freeleech.
 
-        // The string may start with 'downloadElement' (representing a DL button) then be followed by a chain of '.closest()' and\or '.querySelector()' methods in order to locate a 'targetElement' (which refers to a element in the HTML indicating the torrent has a certain status). If the targetElement is found, the check is considered to be 'true'
+        // Typically, the conditional string will start with 'downloadElement' (representing a DL button) then be followed by a chain of '.closest()' and\or '.querySelector()' methods in order to hone-in on the 'targetElement', which is the element in the HTML indicating the torrent has a certain status. If the targetElement is found, the conditional resloves as 'true' and the bunnyButton emoji will be updated accordingly.
+
         // See the AnimeBytes\BroadcasTheNet\Empornium\Orpheus\PassThePopcorn\Redacted blocks for examples
-        // ℹ️ Tip: If the targetElement has a unique .textContent but not attributes, one option is to perform a `targetElement.textContent.match(/regex/)`. If the regex match is found, the check is considered to be 'true' (see the MyAnonaMouse\Redacted block for examples)
-        // ℹ️ Tip: When inspecting the page from your browser, right-click the DL button HTML element and select the 'Use in Console' option. This will create a variable in your console that you can use to test your chaining. Once you have a working chain that to locate the target element, you can use it for these options.
+        // ℹ️ Tip: When inspecting the page from your browser, right-click the DL button HTML element and select the 'Use in Console' option. This will create a variable in your console that you can use to test your chaining. Once you have a working chain that to locate the targetElement, you can use it for these options.
+        // ℹ️ Tip: If the targetElement has a unique .textContent, one option is to perform a `targetElement.textContent.match(/regex/)`. If the regex match is found, the check is considered to be 'true' (see the MyAnonaMouse\Redacted block for examples)
 
         // A string representing a JavaScript comparison, that if 'true' indicates a torrent has the status of 'seeding', so the bunnyButton emoji will be changed to '🌱'
         seedingStatusSelector: null, // Default = null || Options = 'downloadElement...'
@@ -229,11 +241,11 @@ if ( primaryDomain == 'animebytes' ) {
         // A string representing a JavaScript comparison, that if 'true' indicates a torrent has the status of 'snatched', so the bunnyButton emoji will be changed to '🍁'
         snatchedStatusSelector: `downloadElement.closest('td').querySelector('a.snatched-torrent')`, // Default = null || Options = 'downloadElement...'
 
-        // A string representing a JavaScript comparison, that if 'true' indicates a torrent has the status of 'freeleech', so the bunnyButton emoji will be changed to '💎'
-        freeleechStatusSelector: `downloadElement.closest('td').querySelector('img[alt^="Freeleech"]')`, // Default = null || Options = 'downloadElement...'
-
         // A string representing a JavaScript comparison, that if 'true' indicates a torrent has the status of 'featured', so the bunnyButton emoji will be changed to '📢'
         featuredStatusSelector: null, // Default = null || Options = 'downloadElement...'
+
+        // A string representing a JavaScript comparison, that if 'true' indicates a torrent has the status of 'freeleech', so the bunnyButton emoji will be changed to '💎'
+        freeleechStatusSelector: `downloadElement.closest('td').querySelector('img[alt^="Freeleech"]')`, // Default = null || Options = 'downloadElement...'
 
 
         // - - - - - - - - - PAGINATION - - - - - - - - -
@@ -261,10 +273,6 @@ if ( primaryDomain == 'animebytes' ) {
         bunnyButtonAttachPresetsMenu: true, // Default = true || Options = true | false
 
     }
-
-    quickieTrackerHandler(trackerHandlingOptions)
-
-}
 
 ```
 

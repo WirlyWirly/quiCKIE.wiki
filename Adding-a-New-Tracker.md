@@ -195,7 +195,7 @@ if ( primaryDomain == 'animebytes' ) {
         bunnyButtonText: ' 🐰 ', // Default = ' 🐰 ' || Options = Any string
 
         // The font-size of EVERY bunnyButton, useful for re-sizing them to better fit the page
-        bunnyButtonfontSize: 'inherit', // Default = 'inherit' || Options = Any percentile | A valid 'font-size' css value
+        bunnyButtonfontSize: '', // Default = '' (inherit) || Options = Any percentile | A valid 'font-size' css value
 
         // Additional CSS style properties that will be applied to EVERY bunnyButton, useful for advanced styling (see the BakabT\HDBits\MyAnonaMouse\Nyaa blocks for examples)
         bunnyButtonAddStyles: '', // Default = '' || Options = A string containing css style properties
@@ -206,7 +206,7 @@ if ( primaryDomain == 'animebytes' ) {
         // Clone all the class names of a downloadElement onto its corresponding bunnyButton, useful for advanced styling (such as when the site is using TailwindCSS)
         bunnyButtonCloneClasses: false, // Default = false || Options = true | false
 
-        // Style properties that will be removed from EVERY bunnyButton, useful for advanced styling (search @defaultBunnyButtonStyles to see the default style properties that will be applied to a bunnyButton)
+        // Style properties that will be removed from EVERY bunnyButton, useful for advanced styling (such as removing a default bunnyButton style property, see the @defaultBunnyButtonStyles)
         bunnyButtonRemoveStyles: [], // Default = [] || Options = An array of strings, each of which is the name of a style property that will be removed from the bunnyButton
 
         // Class names that will be removed from EVERY bunnyButton, useful for advanced styling (such as when needing to remove some of the cloned classes)
